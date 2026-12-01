@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build & static export
+.next/
+out/
+next-env.d.ts
+
+# Local legacy InfinityFree archives
+htdocs/
+htdocs.zip
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.env*.local

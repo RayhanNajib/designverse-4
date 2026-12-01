@@ -22,13 +22,12 @@ export function StudioMark({ className = "h-8 w-8" }: { className?: string }) {
       />
       <g
         stroke="#FFFFFF"
-        strokeWidth="2"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M16 7.5 8.5 11.75 16 16l7.5-4.25L16 7.5Z" />
-        <path d="m8.5 16.25 7.5 4.25 7.5-4.25" />
-        <path d="m8.5 20.75 7.5 4.25 7.5-4.25" />
+        <path d="M18.5 8.5 10.5 19.5h11" />
+        <path d="M18.5 8.5v15" />
       </g>
     </svg>
   );

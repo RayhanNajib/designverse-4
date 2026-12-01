@@ -41,7 +41,7 @@ export function MuatinLogo({ showWordmark = true }: { showWordmark?: boolean }) 
         viewBox="0 0 44 44"
         className="h-11 w-11 shrink-0"
         fill="none"
-        aria-label="Logo Resmi AngkutinAja"
+        aria-label="Logo Resmi Muatin"
       >
         <rect x="2" y="2" width="40" height="40" rx="12" fill="#FFF7ED" stroke="#FDBA74" strokeWidth="1.5" />
         <rect x="7" y="7" width="30" height="30" rx="9" fill="#C2410C" />
@@ -58,12 +58,12 @@ export function MuatinLogo({ showWordmark = true }: { showWordmark?: boolean }) 
       {showWordmark && (
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-bold tracking-tight text-slate-900">AngkutinAja</span>
+            <span className="text-lg font-bold tracking-tight text-slate-900">Muatin</span>
             <span className="rounded-full bg-orange-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-orange-800">
               Logo Final
             </span>
           </div>
-          <p className="text-xs text-slate-500">Logistik Barang Besar &amp; Pick-Up</p>
+          <p className="text-xs text-slate-500">Logistik Angkutan Barang &amp; Pick-Up</p>
         </div>
       )}
     </div>

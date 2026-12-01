@@ -2,9 +2,9 @@ import type { CaseStudyReport } from "./reportTypes";
 
 export const MUATIN_REPORT: CaseStudyReport = {
   slug: "muatin",
-  name: "AngkutinAja",
+  name: "Muatin",
   tagline:
-    "Platform digital transportasi dan logistik barang besar (seperti mobil pick-up) yang menghubungkan konsumen dengan pengemudi lokal secara transparan, fleksibel, dan terpercaya.",
+    "Platform digital transportasi dan logistik angkutan barang besar berbasis armada pick-up yang menghubungkan penyewa dengan pengemudi mitra lokal secara transparan, fleksibel, dan terjamin.",
   domainLabel: "Tema Industri · Logistik & Angkutan Pickup",
   theme: "industri",
   logoReady: true,

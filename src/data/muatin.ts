@@ -10,7 +10,8 @@ export const MUATIN_REPORT: CaseStudyReport = {
   accentHex: "#C2410C",
   accentLightHex: "#FFF7ED",
   accentTextClass: "text-orange-700",
-  figmaUrl: "https://www.figma.com/design/27vPMqE2WHDmyAxaqYftL6",
+  figmaUrl:
+    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?node-id=136-2&scaling=scale-down",
   figmaNote: "Prototipe Interaktif iPhone 14 (Aman Notch 48px, Multi-Order Tracker, Tawar Tarif, & Banding Foto) tersedia di Figma.",
   heroSummary:
     "Muatin menyelesaikan kekacauan pesan angkutan barang mahasiswa dan panitia acara kampus: mulai dari driver telat malam, tarif mendadak naik saat muat, notifikasi order ganda tertukar, hingga ketiadaan foto armada & panduan kapasitas barang.",

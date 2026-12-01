@@ -18,7 +18,8 @@ export const COURSE_META = {
   lecturer: "Shofiyah Al Idrus, M.Kom.",
   email: "kelompok4.uiux@um.ac.id",
   repoUrl: "https://github.com/RayhanNajib/designverse-4",
-  figmaMuatinUrl: "https://www.figma.com/design/27vPMqE2WHDmyAxaqYftL6",
+  figmaMuatinUrl:
+    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?node-id=136-2&scaling=scale-down",
 };
 
 export const TEAM_MEMBERS: TeamMember[] = [

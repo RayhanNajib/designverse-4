@@ -96,7 +96,7 @@ export interface ButtonFlowOutcomeSpec {
 
 export interface MockupGalleryItem {
   id: string;
-  category: "Design System" | "Sitemap & Wireframe" | "Mobile Bento" | "Desktop Full HD";
+  category: "Design System" | "Sitemap & Wireframe" | "Mobile (390×844)" | "Desktop Full HD";
   title: string;
   subtitle: string;
   image: string;

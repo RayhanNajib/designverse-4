@@ -238,7 +238,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
     },
     {
       id: "mob-ready",
-      category: "Mobile Bento",
+      category: "Mobile (390×844)",
       title: "00c · Splash Ready (Gedung Sains FMIPA UM)",
       subtitle: "Splash logo Hexa-Prism center dipadukan foto atrium FMIPA & tombol SSO responsif.",
       image: "/images/mipa/09_m00c_ready.png",
@@ -246,7 +246,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
     },
     {
       id: "mob-home",
-      category: "Mobile Bento",
+      category: "Mobile (390×844)",
       title: "01 · Beranda Bento Asimetris & Jadwal H-1",
       subtitle: "Kartu Hero Obsidian Fisika Kuantum, grid 2×2 ikon SVG, pengumuman satu pintu, & BottomNavDock.",
       image: "/images/mipa/09_m01_bento_home.png",
@@ -254,7 +254,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
     },
     {
       id: "mob-qr",
-      category: "Mobile Bento",
+      category: "Mobile (390×844)",
       title: "04c · Dokumen Sah Terbit & QR TTE Plt. Wadek",
       subtitle: "Stempel resmi Hexa-Prism Seal + QR digital #FMIPA-2026-084 siap unduh PDF.",
       image: "/images/mipa/09_m04c_qr_pdf.png",
@@ -262,7 +262,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
     },
     {
       id: "mob-phet",
-      category: "Mobile Bento",
+      category: "Mobile (390×844)",
       title: "06 · Hub PhET, Foto Lab Optik & Locked Exam",
       subtitle: "Timer ujian monospaced, foto lab laser, dan grafik gelombang ralat alat ±18.4%.",
       image: "/images/mipa/09_m06_phet_exam.png",
@@ -270,7 +270,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
     },
     {
       id: "mob-lapor",
-      category: "Mobile Bento",
+      category: "Mobile (390×844)",
       title: "07 · Tiket Lapor Foto Proyektor Ungu B21-102",
       subtitle: "Lampiran foto proyektor bocor ungu/kuning verbatim temuan Rauli terarah ke SLA Tendik.",
       image: "/images/mipa/09_m07_lapor_foto.png",

@@ -19,7 +19,11 @@ export const COURSE_META = {
   email: "kelompok4.uiux@um.ac.id",
   repoUrl: "https://github.com/RayhanNajib/designverse-4",
   figmaMuatinUrl:
-    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?node-id=136-2&scaling=scale-down",
+    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?page-id=136%3A2&node-id=138-2&starting-point-node-id=138%3A2",
+  figmaMuatinDesignUrl:
+    "https://www.figma.com/design/27vPMqE2WHDmyAxaqYftL6/MUATIN",
+  figmaMuatinDesktopProtoUrl:
+    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?page-id=136%3A2&node-id=215-457&starting-point-node-id=215%3A457",
   figmaMipaDesignUrl:
     "https://www.figma.com/design/bUTR72oJgJ6G7YmZ3qM2dd",
   figmaMipaMobileProtoUrl:

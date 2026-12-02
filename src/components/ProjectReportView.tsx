@@ -37,7 +37,7 @@ const CHAPTER_NAV = [
   { id: "penutup", num: "Penutup", label: "Impact" },
 ];
 
-type GalleryFilter = "Semua" | "Design System" | "Sitemap & Wireframe" | "Mobile Bento" | "Desktop Full HD";
+type GalleryFilter = "Semua" | "Design System" | "Sitemap & Wireframe" | "Mobile (390×844)" | "Desktop Full HD";
 
 export function ProjectReportView({ report }: { report: CaseStudyReport }) {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
@@ -130,9 +130,11 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                   href={report.figmaDesktopProtoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#062E22] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-slate-900"
+                  className={`inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors ${
+                    isIndustri ? "bg-[#0B1424] hover:bg-slate-800" : "bg-[#062E22] hover:bg-slate-900"
+                  }`}
                 >
-                  <Monitor className="h-4 w-4 text-emerald-300" />
+                  <Monitor className={`h-4 w-4 ${isIndustri ? "text-orange-300" : "text-emerald-300"}`} />
                   <span>Jalankan Portal Web Full HD (1920px)</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
@@ -293,9 +295,9 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
             {report.personas && report.personas.length > 0 && (
               <>
                 <h3 className="mt-7 text-base font-bold text-slate-900">
-                  3.1b User Personas (Termasuk Validasi Tendik Proto)
+                  {isIndustri ? "3.1b User Personas (Customer & Mitra Driver)" : "3.1b User Personas (Termasuk Validasi Tendik Proto)"}
                 </h3>
-                <div className="mt-3 grid gap-4 md:grid-cols-3">
+                <div className={`mt-3 grid gap-4 ${report.personas.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
                   {report.personas.map((per) => (
                     <div key={per.name} className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-[#FAF9F6] p-4">
                       <div>
@@ -325,7 +327,7 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                           <strong>Frustrasi:</strong> {per.painSummary}
                         </p>
                       </div>
-                      <p className="mt-3 rounded-xl bg-white p-2.5 text-xs font-medium text-emerald-900 ring-1 ring-stone-200/80">
+                      <p className={`mt-3 rounded-xl bg-white p-2.5 text-xs font-medium ring-1 ring-stone-200/80 ${isIndustri ? "text-orange-950" : "text-emerald-900"}`}>
                         <strong>Tujuan:</strong> {per.goal}
                       </p>
                     </div>
@@ -392,15 +394,17 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
               ))}
             </div>
 
-            {/* Traceability Matrix P1..P10 -> F0..F10 */}
+            {/* Traceability Matrix */}
             {report.traceabilityMatrix && report.traceabilityMatrix.length > 0 && (
               <>
                 <h3 className="mt-7 text-base font-bold text-slate-900">
-                  3.4 Matriks Keterlacakan Masalah Lapangan → Fitur Solusi (P1–P10 → F0–F10)
+                  {isIndustri
+                    ? "3.4 Matriks Keterlacakan Masalah Lapangan → Fitur Solusi (M1–M8 → F1–F8)"
+                    : "3.4 Matriks Keterlacakan Masalah Lapangan → Fitur Solusi (P1–P10 → F0–F10)"}
                 </h3>
                 <div className="mt-3 overflow-x-auto rounded-2xl border border-stone-200">
                   <table className="w-full min-w-[680px] text-left text-xs">
-                    <thead className="bg-[#062E22] text-emerald-100">
+                    <thead className={isIndustri ? "bg-[#0B1424] text-orange-100" : "bg-[#062E22] text-emerald-100"}>
                       <tr>
                         <th className="px-4 py-3 font-mono font-bold">ID</th>
                         <th className="px-4 py-3 font-semibold">Masalah Riil Pengguna</th>
@@ -415,7 +419,7 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                           <td className="px-4 py-2.5 font-mono font-bold text-slate-900">{tr.problemId}</td>
                           <td className="px-4 py-2.5 text-slate-700">{tr.problemSummary}</td>
                           <td className="px-4 py-2.5 font-medium text-slate-500">{tr.source}</td>
-                          <td className="px-4 py-2.5 font-mono font-bold text-[#0B6E4F]">{tr.featureId}</td>
+                          <td className={`px-4 py-2.5 font-mono font-bold ${accentText}`}>{tr.featureId}</td>
                           <td className="px-4 py-2.5 text-slate-800">{tr.solutionMechanism}</td>
                         </tr>
                       ))}
@@ -565,7 +569,7 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                   Pemetaan Flow Tombol → Validasi Sistem → Tujuan Akhir &amp; Contoh Hasil Nyata
                 </h4>
                 <p className="mt-1 text-xs text-slate-600">
-                  Setiap tombol pada Design System Page 03 terpetakan jelas menuju layar outcome akhirnya:
+                  Setiap tombol utama pada layar Figma {report.name} terpetakan jelas menuju layar hasil akhirnya:
                 </p>
                 <div className="mt-4 space-y-3">
                   {report.buttonFlowOutcomes.map((fl) => (
@@ -575,22 +579,22 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                     >
                       <div className="md:col-span-3">
                         <span className="font-mono text-[10px] font-bold text-slate-500">{fl.id} · Rute {fl.routeTrace}</span>
-                        <div className="mt-1.5 rounded-xl bg-[#062E22] px-3 py-2 text-center text-xs font-bold text-white">
+                        <div className={`mt-1.5 rounded-xl px-3 py-2 text-center text-xs font-bold text-white ${isIndustri ? "bg-[#B14612]" : "bg-[#062E22]"}`}>
                           {fl.buttonLabel}
                         </div>
                       </div>
                       <div className="md:col-span-5">
-                        <p className="font-mono text-[10px] font-semibold text-[#0B6E4F]">MEKANISME VALIDASI</p>
+                        <p className={`font-mono text-[10px] font-semibold ${accentText}`}>MEKANISME VALIDASI</p>
                         <p className="mt-0.5 text-xs leading-relaxed text-slate-700">{fl.systemFlow}</p>
                       </div>
-                      <div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-2 md:col-span-4">
+                      <div className={`flex items-center gap-3 rounded-xl border p-2 md:col-span-4 ${isIndustri ? "border-orange-200 bg-orange-50/70" : "border-emerald-200 bg-emerald-50/70"}`}>
                         <img
                           src={withBasePath(fl.previewImage)}
                           alt={fl.endGoal}
                           className="h-14 w-16 shrink-0 rounded-lg border border-stone-200 object-cover object-top"
                         />
                         <div>
-                          <p className="font-mono text-[10px] font-bold text-emerald-900">END GOAL</p>
+                          <p className={`font-mono text-[10px] font-bold ${isIndustri ? "text-orange-900" : "text-emerald-900"}`}>END GOAL</p>
                           <p className="text-[11px] font-semibold leading-snug text-slate-900">{fl.endGoal}</p>
                         </div>
                       </div>
@@ -637,11 +641,11 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                   <div className="flex items-center gap-2">
                     <LayoutGrid className={`h-4 w-4 ${accentText}`} />
                     <h4 className="text-sm font-bold text-slate-900">
-                      Galeri Hasil Asli Figma ({filteredGallery.length} Tangkapan Layar v2)
+                      Galeri Hasil Asli Figma ({filteredGallery.length} Tangkapan Layar)
                     </h4>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {(["Semua", "Design System", "Sitemap & Wireframe", "Mobile Bento", "Desktop Full HD"] as GalleryFilter[]).map(
+                    {(["Semua", "Design System", "Sitemap & Wireframe", "Mobile (390×844)", "Desktop Full HD"] as GalleryFilter[]).map(
                       (tab) => (
                         <button
                           key={tab}
@@ -674,7 +678,7 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                         />
                       </div>
                       <div className="flex flex-1 flex-col p-4">
-                        <span className="font-mono text-[10px] font-bold text-[#0B6E4F]">{item.specTag}</span>
+                        <span className={`font-mono text-[10px] font-bold ${accentText}`}>{item.specTag}</span>
                         <h5 className="mt-1 text-xs font-bold text-slate-900">{item.title}</h5>
                         <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{item.subtitle}</p>
                       </div>
@@ -684,13 +688,17 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
 
                 {/* Explicit Figma Prototype Links directly below Mockup (per Struktur Laporan New.docx) */}
                 {(report.figmaUrl || report.figmaDesktopProtoUrl || report.figmaDesignUrl) && (
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
+                  <div
+                    className={`mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 ${
+                      isIndustri ? "border-orange-200 bg-orange-50/70" : "border-emerald-200 bg-emerald-50/70"
+                    }`}
+                  >
                     <div>
-                      <p className="font-mono text-[11px] font-bold text-emerald-900">
+                      <p className={`font-mono text-[11px] font-bold ${isIndustri ? "text-orange-900" : "text-emerald-900"}`}>
                         LINK PROTOTYPE LANGSUNG KE FIGMA (SESUAI BAB 4 LAPORAN)
                       </p>
                       <p className="mt-0.5 text-xs text-slate-700">
-                        Uji langsung alur interaktif Mobile Bento (`390×844`) dan Portal Website Full HD (`1920×1080`).
+                        Uji langsung alur interaktif Mobile iPhone 14 (390×844) dan Portal Website Full HD (1920×1080).
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -699,7 +707,7 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                           href={report.figmaUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B6E4F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#062E22]"
+                          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold ${accentBtn}`}
                         >
                           <Smartphone className="h-3.5 w-3.5" />
                           <span>Play Mobile Proto</span>
@@ -711,9 +719,11 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                           href={report.figmaDesktopProtoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#062E22] px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-900"
+                          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white ${
+                            isIndustri ? "bg-[#0B1424] hover:bg-slate-800" : "bg-[#062E22] hover:bg-slate-900"
+                          }`}
                         >
-                          <Monitor className="h-3.5 w-3.5 text-emerald-300" />
+                          <Monitor className={`h-3.5 w-3.5 ${isIndustri ? "text-orange-300" : "text-emerald-300"}`} />
                           <span>Play Web 1920px Proto</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
@@ -750,7 +760,9 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                     href={report.figmaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 ring-1 ring-stone-200 hover:text-emerald-800"
+                    className={`inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 ring-1 ring-stone-200 ${
+                      isIndustri ? "hover:text-orange-800" : "hover:text-emerald-800"
+                    }`}
                   >
                     <span>Buka Prototipe Figma Asli</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

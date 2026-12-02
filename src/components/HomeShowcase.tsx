@@ -263,27 +263,42 @@ export function HomeShowcase() {
                   {MUATIN_REPORT.heroSummary}
                 </p>
 
-                <div className="mt-5 grid grid-cols-2 gap-2.5 text-xs">
+                <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-2">
+                  <div className="grid grid-cols-2 gap-2">
+                    <img
+                      src={withBasePath("/images/muatin/09_d00_hero_web.png")}
+                      alt="Portal Web Full HD Muatin"
+                      className="h-28 w-full rounded-xl object-cover object-top"
+                    />
+                    <img
+                      src={withBasePath("/images/muatin/09_m02_pilih_armada.png")}
+                      alt="Mobile Pilih Armada 3 Dek Muatin"
+                      className="h-28 w-full rounded-xl object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
                   <div className="rounded-xl border border-stone-200 bg-white p-3">
                     <span className="font-mono text-[11px] font-semibold text-orange-700">
-                      Responden Nyata
+                      Responden &amp; Mitra
                     </span>
                     <p className="mt-1 font-medium text-slate-800">
-                      Inggrid (Psikologi) & Hafiz (PTI '24)
+                      Inggrid, Hafiz &amp; Pak Rendy (Malang)
                     </p>
                   </div>
                   <div className="rounded-xl border border-stone-200 bg-white p-3">
                     <span className="font-mono text-[11px] font-semibold text-orange-700">
-                      Solusi Utama
+                      Arsitektur Figma
                     </span>
                     <p className="mt-1 font-medium text-slate-800">
-                      Tawar Tarif Wajar, Multi-Order & Banding Foto
+                      29 Mobile + 8 Desktop Full HD · 297 Reaksi
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {["Bab 1-5 Lengkap", "iPhone 14 Notch 48px", "Design System Primer/Sekunder", "Look-Back Error"].map(
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {["Notch Safe-Area 48pt", "24 Token WCAG AA", "Flow Button -> Goal", "Multi-Order & Banding"].map(
                     (tag) => (
                       <span
                         key={tag}
@@ -296,26 +311,33 @@ export function HomeShowcase() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200/80 pt-5">
+              <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-stone-200/80 pt-5">
                 <Link
                   href="/projects/muatin"
                   className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-orange-800 sm:flex-none"
                 >
                   <FileText className="h-4 w-4" />
-                  <span>Buka Laporan Muatin</span>
+                  <span>Buka Laporan</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                {MUATIN_REPORT.figmaUrl && (
-                  <a
-                    href={MUATIN_REPORT.figmaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-slate-400"
-                  >
-                    <span>Prototipe Figma</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
+                <a
+                  href={COURSE_META.figmaMuatinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-orange-500 hover:text-orange-800"
+                >
+                  <span>Prototipe Mobile</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={COURSE_META.figmaMuatinDesktopProtoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-orange-500 hover:text-orange-800"
+                >
+                  <span>Portal Web 1920px</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </div>
             </InteractiveCardShell>
 
@@ -683,7 +705,7 @@ export function HomeShowcase() {
                   <span>{COURSE_META.email}</span>
                 </a>
                 <a
-                  href={COURSE_META.figmaMuatinUrl}
+                  href={COURSE_META.figmaMuatinDesignUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-orange-400 hover:text-orange-800"

@@ -22,7 +22,7 @@ import { MUATIN_REPORT } from "@/data/muatin";
 import { MIPA_CONNECT_REPORT } from "@/data/mipaConnect";
 import { withBasePath } from "@/lib/paths";
 import { FadeInSection, InteractiveCardShell } from "./MotionPrimitives";
-import { MipaConnectPlaceholderLogo, MuatinLogo } from "./Logos";
+import { MipaConnectLogo, MuatinLogo } from "./Logos";
 
 const REPORT_CHAPTERS = [
   { num: "Bab 1", title: "Project Overview", desc: "Ringkasan Empathize-Testing, durasi, role, tools relevan." },
@@ -320,11 +320,11 @@ export function HomeShowcase() {
             </InteractiveCardShell>
 
             {/* PROJECT 2: MIPA CONNECT (PENDIDIKAN) */}
-            <InteractiveCardShell className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-6 shadow-xs transition-colors hover:border-teal-300 sm:p-8">
+            <InteractiveCardShell className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-6 shadow-xs transition-colors hover:border-emerald-300 sm:p-8">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <MipaConnectPlaceholderLogo />
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
+                  <MipaConnectLogo />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">
                     <GraduationCap className="h-3.5 w-3.5" />
                     Tema Pendidikan
                   </span>
@@ -334,27 +334,42 @@ export function HomeShowcase() {
                   {MIPA_CONNECT_REPORT.heroSummary}
                 </p>
 
-                <div className="mt-5 grid grid-cols-2 gap-2.5 text-xs">
+                <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-2">
+                  <div className="grid grid-cols-2 gap-2">
+                    <img
+                      src={withBasePath("/images/mipa/09_d00_hero_web.png")}
+                      alt="Portal Web Full HD MIPA Connect"
+                      className="h-28 w-full rounded-xl object-cover object-top"
+                    />
+                    <img
+                      src={withBasePath("/images/mipa/09_m01_bento_home.png")}
+                      alt="Mobile Bento Beranda MIPA Connect"
+                      className="h-28 w-full rounded-xl object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
                   <div className="rounded-xl border border-stone-200 bg-white p-3">
-                    <span className="font-mono text-[11px] font-semibold text-teal-700">
+                    <span className="font-mono text-[11px] font-semibold text-emerald-800">
                       Responden FMIPA
                     </span>
                     <p className="mt-1 font-medium text-slate-800">
-                      Rauli (Fisika '25) & Arkan (Biotek '24)
+                      Rauli (Fisika &apos;25) &amp; Arkan (Biotek &apos;24)
                     </p>
                   </div>
                   <div className="rounded-xl border border-stone-200 bg-white p-3">
-                    <span className="font-mono text-[11px] font-semibold text-teal-700">
-                      Solusi Utama
+                    <span className="font-mono text-[11px] font-semibold text-emerald-800">
+                      Arsitektur v2
                     </span>
                     <p className="mt-1 font-medium text-slate-800">
-                      Jadwal H-1, Lacak Surat, Locked Exam & Tendik
+                      29 Mobile + 8 Desktop Full HD · 237 Reaksi
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {["Bab 1-5 Lengkap", "Logo Resmi Menyusul", "Pelacakan Pejabat Baru", "Mobile-First 360px+"].map(
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {["Hexa-Prism Logo", "30 Token WCAG", "Flow Button -> Goal", "4 Jalur Look-Back"].map(
                     (tag) => (
                       <span
                         key={tag}
@@ -367,18 +382,33 @@ export function HomeShowcase() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-stone-200/80 pt-5">
+              <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-stone-200/80 pt-5">
                 <Link
                   href="/projects/mipa-connect"
-                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-teal-800 sm:flex-none"
+                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#062E22] sm:flex-none"
                 >
                   <FileText className="h-4 w-4" />
-                  <span>Buka Laporan MIPA Connect</span>
+                  <span>Buka Laporan</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <span className="inline-flex min-h-[46px] items-center rounded-xl border border-dashed border-teal-300 bg-teal-50/70 px-3.5 py-2 text-xs font-medium text-teal-800">
-                  Desain Logo Menyusul
-                </span>
+                <a
+                  href={COURSE_META.figmaMipaMobileProtoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:text-emerald-900"
+                >
+                  <span>Prototipe Mobile</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={COURSE_META.figmaMipaDesktopProtoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:text-emerald-900"
+                >
+                  <span>Portal Web 1920px</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </div>
             </InteractiveCardShell>
           </div>
@@ -659,6 +689,15 @@ export function HomeShowcase() {
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-orange-400 hover:text-orange-800"
                 >
                   <span>Buka Figma Muatin</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={COURSE_META.figmaMipaDesignUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:text-emerald-900"
+                >
+                  <span>Buka Figma MIPA Connect</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a

@@ -20,6 +20,12 @@ export const COURSE_META = {
   repoUrl: "https://github.com/RayhanNajib/designverse-4",
   figmaMuatinUrl:
     "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?node-id=136-2&scaling=scale-down",
+  figmaMipaDesignUrl:
+    "https://www.figma.com/design/bUTR72oJgJ6G7YmZ3qM2dd",
+  figmaMipaMobileProtoUrl:
+    "https://www.figma.com/proto/bUTR72oJgJ6G7YmZ3qM2dd?page-id=1%3A9&node-id=43-155&starting-point-node-id=43%3A155",
+  figmaMipaDesktopProtoUrl:
+    "https://www.figma.com/proto/bUTR72oJgJ6G7YmZ3qM2dd?page-id=1%3A9&node-id=44-800&starting-point-node-id=44%3A800",
 };
 
 export const TEAM_MEMBERS: TeamMember[] = [

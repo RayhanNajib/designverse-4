@@ -70,39 +70,64 @@ export function MuatinLogo({ showWordmark = true }: { showWordmark?: boolean }) 
   );
 }
 
-export function MipaConnectPlaceholderLogo({ showWordmark = true }: { showWordmark?: boolean }) {
+export function MipaConnectLogo({ showWordmark = true }: { showWordmark?: boolean }) {
   return (
     <div className="inline-flex items-center gap-3">
-      <div
-        className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-dashed border-teal-500/60 bg-teal-50/70"
-        aria-label="Placeholder Logo MIPA Connect (Menyusul)"
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 96 96"
+        className="h-11 w-11 shrink-0"
+        fill="none"
+        aria-label="Logo Resmi Hexa-Prism MIPA Connect"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          className="h-5 w-5 text-teal-700"
-          fill="none"
-          stroke="currentColor"
+        <rect x="4" y="4" width="88" height="88" rx="24" fill="#062E22" />
+        <rect
+          x="5"
+          y="5"
+          width="86"
+          height="86"
+          rx="23"
+          stroke="#10B981"
+          strokeOpacity="0.5"
           strokeWidth="2"
+        />
+        <path
+          d="M48 20L71 33.2V59.8L48 73L25 59.8V33.2L48 20Z"
+          stroke="#6EE7B7"
+          strokeWidth="3.4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M25 33.2L48 46.5L71 33.2"
+          stroke="#10B981"
+          strokeWidth="2.6"
           strokeLinecap="round"
           strokeLinejoin="round"
-        >
-          <path d="M12 3v18" />
-          <path d="M3 12h18" />
-          <circle cx="12" cy="12" r="7" strokeDasharray="3 2" />
-        </svg>
-      </div>
+        />
+        <path d="M48 46.5V73" stroke="#10B981" strokeWidth="2.6" strokeLinecap="round" />
+        <path
+          d="M16 58C26 70 68 62 79 34"
+          stroke="#FFFFFF"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+        <circle cx="48" cy="46.5" r="6.5" fill="#10B981" />
+        <circle cx="76" cy="27" r="6" fill="#F59E0B" />
+        <circle cx="76" cy="27" r="2.2" fill="#FFFFFF" />
+      </svg>
       {showWordmark && (
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-lg font-bold tracking-tight text-slate-900">MIPA Connect</span>
-            <span className="rounded-full border border-teal-300 bg-teal-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-800">
-              Logo Menyusul
+            <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-900">
+              Hexa-Prism Final
             </span>
           </div>
-          <p className="text-xs text-slate-500">Portal Akademik FMIPA Terpadu</p>
+          <p className="text-xs text-slate-500">Ekosistem Sains &amp; Layanan FMIPA UM</p>
         </div>
       )}
     </div>
   );
 }
+
+export const MipaConnectPlaceholderLogo = MipaConnectLogo;

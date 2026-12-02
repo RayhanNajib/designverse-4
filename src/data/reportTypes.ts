@@ -67,6 +67,48 @@ export interface InteractiveStageDemo {
   feedbackToast: string;
 }
 
+export interface PersonaProfile {
+  roleTag: string;
+  name: string;
+  profile: string;
+  painSummary: string;
+  goal: string;
+  avatar?: string;
+}
+
+export interface TraceabilityRow {
+  problemId: string;
+  problemSummary: string;
+  source: string;
+  featureId: string;
+  solutionMechanism: string;
+}
+
+export interface ButtonFlowOutcomeSpec {
+  id: string;
+  buttonLabel: string;
+  variant: "Primary" | "Obsidian" | "Info" | "Warning" | "LookBack";
+  systemFlow: string;
+  endGoal: string;
+  previewImage: string;
+  routeTrace: string;
+}
+
+export interface MockupGalleryItem {
+  id: string;
+  category: "Design System" | "Sitemap & Wireframe" | "Mobile Bento" | "Desktop Full HD";
+  title: string;
+  subtitle: string;
+  image: string;
+  specTag: string;
+}
+
+export interface WcagMetricItem {
+  pair: string;
+  ratio: string;
+  status: string;
+}
+
 export interface CaseStudyReport {
   slug: "muatin" | "mipa-connect";
   name: string;
@@ -78,8 +120,15 @@ export interface CaseStudyReport {
   accentLightHex: string;
   accentTextClass: string;
   figmaUrl?: string;
+  figmaDesignUrl?: string;
+  figmaDesktopProtoUrl?: string;
   figmaNote: string;
   heroSummary: string;
+  personas?: PersonaProfile[];
+  traceabilityMatrix?: TraceabilityRow[];
+  buttonFlowOutcomes?: ButtonFlowOutcomeSpec[];
+  mockupGallery?: MockupGalleryItem[];
+  wcagMetrics?: WcagMetricItem[];
   bab1Overview: {
     summary: string;
     duration: string;

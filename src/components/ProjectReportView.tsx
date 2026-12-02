@@ -311,12 +311,23 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                           {per.roleTag}
                         </span>
                         <div className="mt-3 flex items-center gap-3">
-                          {per.avatar && (
+                          {per.avatar ? (
                             <img
                               src={withBasePath(per.avatar)}
                               alt={per.name}
                               className="h-11 w-11 shrink-0 rounded-full border border-stone-200 object-cover object-top"
                             />
+                          ) : (
+                            <div
+                              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold ${accentBadge}`}
+                            >
+                              {per.name
+                                .split(" ")
+                                .filter((w) => /^[A-Z]/.test(w))
+                                .slice(0, 2)
+                                .map((w) => w[0])
+                                .join("")}
+                            </div>
                           )}
                           <div>
                             <h4 className="text-sm font-bold leading-snug text-slate-900">{per.name}</h4>

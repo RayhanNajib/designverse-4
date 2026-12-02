@@ -29,7 +29,6 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
         "Kewalahan memantau jadwal H-3/H-1 dari WA & IG, terganggu website FMIPA yang terpotong di HP, bingung surat online hanya tertulis 'diproses', frustrasi alat praktikum selisih 18–20% terhadap simulasi PhET, serta terganggu proyektor B21 bocor ungu/kuning & izin WC saat ujian.",
       goal:
         "Satu portal dengan jadwal H-1 terverifikasi, resi surat 4 tahap, simulasi PhET terintegrasi Mode Locked Exam, dan form foto kerusakan ruang langsung ke tendik.",
-      avatar: "/images/portrait-najib.jpg",
     },
     {
       roleTag: "PERSONA 2 · PRIMER",
@@ -39,7 +38,6 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
         "Terhambat mengurus surat RAP saat terjadi rotasi Wakil Dekan (Dosen A ke Dosen B) tanpa info sistem sehingga harus mengulang dari awal, teks web FMIPA mikroskopis/ketutup overlay menu di HP, ruang panas tanpa AC, serta jalur aspirasi EMF/DMF terasa macet.",
       goal:
         "Auto-Sync nama Wadek/Plt aktif sebelum surat dicetak, tipografi mobile lega >=14px bebas overlap menu, peminjaman ruang cepat tanpa G-Form berulang, dan papan aspirasi terbuka.",
-      avatar: "/images/portrait-hafidz.jpg",
     },
     {
       roleTag: "PERSONA 3 · PERSONA PROTO (PERLU KONFIRMASI TENDIK)",
@@ -49,7 +47,6 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
         "Menghadapi antrean mahasiswa bertanya status surat secara manual, ketidaksinkronan lampiran saat revisi berkas, serta laporan kerusakan proyektor/AC yang tidak disertai bukti foto dan nomor ruang yang pasti.",
       goal:
         "Console antrean SLA (< 2 jam), ACC / Revisi surat 1-klik tanpa menghilangkan berkas mahasiswa (Look-Back LB-2), dan tiket kerusakan berfoto siap eksekusi.",
-      avatar: "/images/portrait-lisa.jpg",
     },
   ],
   traceabilityMatrix: [

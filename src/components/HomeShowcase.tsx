@@ -635,7 +635,7 @@ export function HomeShowcase() {
           </div>
 
           <p className="mt-4 text-center text-xs text-slate-500">
-            Catatan: Foto profil studio tersimpan di <code className="rounded bg-stone-200/70 px-1.5 py-0.5 font-mono text-[11px]">public/images/</code> — siap diganti kapan saja dengan pasfoto asli masing-masing anggota.
+            Foto resmi berjas almamater Universitas Negeri Malang untuk Rayhan Najib, Lisa Rukmana, dan Hafidz Qandis; pasfoto Muhammad Ali Fahmi menyusul.
           </p>
 
           {/* Metodologi Laporan UCD Grid */}

@@ -29,7 +29,6 @@ export const MUATIN_REPORT: CaseStudyReport = {
         "Khawatir sopir membatalkan order karena barang (Kasur double ×1, Kardus ×3, Kursi ×6) tidak muat di bak pickup, menagih tambahan Rp20.000 di luar kesepakatan, atau mencampur notifikasi ketika memesan 2 unit pickup sekaligus.",
       goal:
         "Mengetahui ukuran armada yang pasti muat lewat foto bak + dimensi nyata, mengunci tarif final Rp123.000 (QRIS), dan memantau Order 1 & Order 2 pada tab terpisah.",
-      avatar: "/images/portrait-lisa.jpg",
     },
     {
       roleTag: "PERSONA B · MITRA DRIVER PRIMER",
@@ -39,7 +38,6 @@ export const MUATIN_REPORT: CaseStudyReport = {
         "Terbebani potongan aplikasi 22% yang tidak transparan di awal, order fiktif atau pooling bermuatan tak sesuai yang merusak rating, serta kewajiban banding pembekuan akun (#4471 & #4486) tatap muka ke Surabaya.",
       goal:
         "Melihat rincian bersih transparan (Rp123.000 - potongan 22% Rp27.060 = terima Rp95.940; estimasi bersih pasca BBM ±Rp70.940) serta mengajukan Banding Online 4-tahap berbukti rekaman/chat.",
-      avatar: "/images/portrait-hafidz.jpg",
     },
   ],
   traceabilityMatrix: [

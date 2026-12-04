@@ -74,7 +74,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "UI Designer & Usability Tester",
     focus:
       "Penyusunan Design System (Primer vs Sekunder), wireframe iPhone 14 dengan safe-area notch 48px, serta audit iterasi Before-After.",
-    portrait: "/images/portrait-fahmi.svg",
+    portrait: "/images/portrait-fahmi.jpg",
     accentBg: "#FEF3C7",
   },
 ];

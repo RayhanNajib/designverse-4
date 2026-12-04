@@ -635,7 +635,7 @@ export function HomeShowcase() {
           </div>
 
           <p className="mt-4 text-center text-xs text-slate-500">
-            Foto resmi berjas almamater Universitas Negeri Malang untuk Rayhan Najib, Lisa Rukmana, dan Hafidz Qandis; pasfoto Muhammad Ali Fahmi menyusul.
+            Foto resmi berjas almamater Universitas Negeri Malang untuk seluruh anggota Kelompok 4.
           </p>
 
           {/* Metodologi Laporan UCD Grid */}

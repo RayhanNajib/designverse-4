@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -135,8 +135,16 @@ function ArchImageStage({
   onSelectTab: (tab: ArchTab) => void;
 }) {
   const [loadedSrc, setLoadedSrc] = useState<string>("");
+  const imgRef = useRef<HTMLImageElement>(null);
   const imgSrc = withBasePath(item.image);
   const isLoaded = loadedSrc === imgSrc;
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoadedSrc(imgSrc);
+    }
+  }, [imgSrc]);
 
   return (
     <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-5">
@@ -175,11 +183,13 @@ function ArchImageStage({
             </div>
           )}
           <img
+            ref={imgRef}
             key={`${projectKey}-${imgSrc}`}
             src={imgSrc}
             alt={item.title}
             loading="eager"
             onLoad={() => setLoadedSrc(imgSrc)}
+            onError={() => setLoadedSrc(imgSrc)}
             className="mx-auto max-h-[460px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
           />
         </button>

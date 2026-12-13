@@ -638,7 +638,7 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
             {report.personas && report.personas.length > 0 && (
               <>
                 <h3 className="mt-7 text-base font-bold text-slate-900">
-                  {isIndustri ? "3.2b User Personas (Customer & Mitra Driver)" : "3.2b User Personas (Termasuk Flag Persona Proto Tendik)"}
+                  {isIndustri ? "3.2b User Personas (Customer & Mitra Driver)" : "3.2b User Personas (Mahasiswa, Kosek & Kepala Lab FMIPA)"}
                 </h3>
                 <div className={`mt-3 grid gap-4 ${report.personas.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
                   {report.personas.map((per) => (

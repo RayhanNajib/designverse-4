@@ -183,7 +183,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       id: "FLOW 05",
       buttonLabel: "Verifikasi Tendik / Banding",
       variant: "LookBack",
-      systemFlow: "Bu Retno klik ACC atau Kembalikan Revisi LB-2 (data & lampiran mahasiswa tetap utuh).",
+      systemFlow: "Kosek FMIPA (Ibu Ratih) & Plt. Wadek I klik ACC atau Kembalikan Revisi LB-2 (data & lampiran tetap utuh).",
       endGoal: "Dashboard antrean SLA Tendik tersinkron dengan status Resi Mahasiswa & Banding SLA.",
       previewImage: "/images/mipa/09_d07_tendik_web.png",
       routeTrace: "08 & D07 -> 10f",
@@ -203,7 +203,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       category: "Sitemap & Wireframe",
       title: "01 · Board Riset UCD, Persona & Keterlacakan P1–P10",
       subtitle:
-        "Sintesis 9 poin Rauli, 5 poin Arkan, matriks keterlacakan ke fitur F0–F10, dan catatan Persona Proto Tendik.",
+        "Sintesis 9 poin Rauli, 5 poin Arkan, 3 Mhs Matematika '25, matriks keterlacakan F0–F10, & peran Dr. Cahyo + Ibu Ratih.",
       image: "/images/mipa/01_riset_ucd.png",
       specTag: "Page 01 · Empathize-Define",
     },
@@ -354,31 +354,47 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
     {
       id: "web-d03",
       category: "Desktop Full HD",
-      title: "D03 · Kalender Ruang Lab B21 & Alternatif LB-4 Desktop",
-      subtitle: "Pemesanan ruang/lab bebas Google Form dengan sorotan otomatis ruang alternatif B21-104.",
+      title: "D03 · Kalender Ruang Lab B21, Lintas Prodi & Audit Sarpras LB-4",
+      subtitle: "Penguncian ruang instan bebas Google Form, jadwal R. B19 Matematika & Lab B22, serta status proyektor/colokan.",
       image: "/images/mipa/09_d03_ruang_web.png",
+      specTag: "Desktop 1920×1080",
+    },
+    {
+      id: "web-d04",
+      category: "Desktop Full HD",
+      title: "D04 · Direktori Kuota Dospem (x/5) & Routing Serumpun LB-3",
+      subtitle: "Transparansi kuota real-time lintas prodi termasuk Dr. Cahyo Aji Hapsoro (3/5) mencegah antrean kabar burung 5 vs 11.",
+      image: "/images/mipa/09_d04_dospem_web.png",
       specTag: "Desktop 1920×1080",
     },
     {
       id: "web-d05",
       category: "Desktop Full HD",
-      title: "D05 · Split Canvas Simulasi PhET & Ujian Terkunci",
-      subtitle: "Gelombang osiloskop & ralat optik berdampingan dengan soal ujian yang terkunci anti-tab.",
+      title: "D05 · Split Canvas PhET, Kalibrasi Lab & Locked Exam + Photo-to-PDF",
+      subtitle: "Parameter optik & ralat alat ±18,4% Kepala Lab di kiri berdampingan soal Locked Exam 1–10 dan scan tugas PDF di kanan.",
       image: "/images/mipa/09_d05_phet_web.png",
+      specTag: "Desktop 1920×1080",
+    },
+    {
+      id: "web-d06",
+      category: "Desktop Full HD",
+      title: "D06 · Pelaporan Foto Proyektor B21 & Papan Aspirasi 428 Suara",
+      subtitle: "Bukti foto proyektor bocor ungu, deteksi ruang B21-102, & pelacakan aspirasi terbuka anti-macet EMF/DMF.",
+      image: "/images/mipa/09_d06_lapor_web.png",
       specTag: "Desktop 1920×1080",
     },
     {
       id: "web-d07",
       category: "Desktop Full HD",
-      title: "D07 · Console Antrean Tendik (Bu Retno Persona Proto)",
-      subtitle: "KPI antrean SLA 1.8 jam, tombol ACC / Revisi LB-2, serta verifikasi foto proyektor B21.",
+      title: "D07 · Console Kosek (Ibu Ratih) & Kepala Lab (Dr. Cahyo) SLA <2j",
+      subtitle: "Antrean batch disposisi surat Auto-Sync Plt. Wadek, penugasan teknisi sarpras, & log kalibrasi ralat lab.",
       image: "/images/mipa/09_d07_tendik_web.png",
       specTag: "Desktop 1920×1080",
     },
   ],
   bab1Overview: {
     summary:
-      "MIPA Connect adalah perencanaan ekosistem portal akademik dan layanan lab terpadu berbasis User-Centered Design (UCD) untuk mahasiswa, dosen, dan tendik FMIPA Universitas Negeri Malang. Pekerjaan Kelompok 4 mencakup penuh fase Empathize (wawancara mendalam Fisika '25 & Bioteknologi '24), Define (Competitive Analysis, Affinity Diagram, Persona + flag Persona Proto, POV, HMW, RQ), Ideate & Architecture (Scope Restraint, Sitemap 5 Tab, User Flow dengan 4 jalur Look-Back, Wireframe Kit 17 komponen, Low-Fi beranotasi 29 Mobile + 11 Desktop), Prototype Hi-Fi v2 (Logo Vektor Hexa-Prism, 30 Variables WCAG 2.1, 9 CompSets, 29 Mobile Bento 390×844 & 8 Portal Web Full HD 1920×1080 · 237 reaksi interaktif), hingga Audit Internal Figma serta Rencana Pengujian Usability.",
+      "MIPA Connect adalah perencanaan ekosistem portal akademik dan layanan lab terpadu berbasis User-Centered Design (UCD) untuk mahasiswa, dosen, kepala lab, dan staf pelayanan FMIPA Universitas Negeri Malang. Pekerjaan Kelompok 4 mencakup penuh fase Empathize (Rauli Fisika '25, Arkan Biotek '24, 3 Mhs Matematika '25, serta dokumentasi Kosek Ibu Ratih Tetiana R & Kepala Lab Fisika Dr. Cahyo Aji Hapsoro, M.Si.), Define (Competitive Analysis, Affinity Diagram, Persona, POV, HMW, RQ), Ideate & Architecture (Scope Restraint, Sitemap 5 Tab, User Flow dengan 4 jalur Look-Back, Wireframe Kit 17 komponen, Low-Fi beranotasi 29 Mobile + 11 Desktop), Prototype Hi-Fi v2 (Logo Vektor Hexa-Prism, 30 Variables WCAG 2.1, 9 CompSets, 29 Mobile Bento 390×844 & 8 Portal Web Full HD 1920×1080 padat informasi · 237 reaksi interaktif), hingga Audit Internal Figma serta Rencana Pengujian Usability.",
     duration: "8 Minggu Perencanaan & Overhaul v2 (Riset Primer -> Low-Fi -> Hexa-Prism Hi-Fi v2)",
     targetDevice:
       "Dual-Platform Terintegrasi: Mobile App (iPhone 14 · 390×844 · Safe-Area >= 48px) & Portal Website Full HD (1920×1080 Auto-Layout)",
@@ -401,19 +417,19 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       {
         code: "F7–F10 + LB-1",
         name: "Tiket Foto Proyektor B21 & Console Tendik",
-        desc: "Lapor foto kerusakan (proyektor ungu/AC/colokan), papan aspirasi terpantau dekanat, & antrean SLA Bu Retno (< 2 jam).",
+        desc: "Lapor foto kerusakan (proyektor ungu/AC/colokan), papan aspirasi terpantau dekanat, & antrean SLA Kosek Ibu Ratih / Kepala Lab Dr. Cahyo (< 2 jam).",
       },
     ],
     phaseJourney: [
       {
         phase: "1 · Empathize",
         status: "Selesai (Perencanaan & Desain)",
-        output: "Wawancara Fisika '25 (Rauli) & Bioteknologi '24 (Arkan 12:49) + audit web FMIPA mobile.",
+        output: "Wawancara Fisika '25 (Rauli), Biotek '24 (Arkan 12:49), 3 Mhs Matematika '25, serta bukti peran Dr. Cahyo & Ibu Ratih.",
       },
       {
         phase: "2 · Define",
         status: "Selesai (Perencanaan & Desain)",
-        output: "Matriks P1–P10 -> F0–F10, Competitive Audit, Affinity 3 klaster, 2 Persona + 1 Persona Proto, POV/HMW/RQ.",
+        output: "Matriks P1–P10 -> F0–F10, Competitive Audit, Affinity 3 klaster, 3 Persona terverifikasi, POV/HMW/RQ.",
       },
       {
         phase: "3 · Ideate & IA",
@@ -423,17 +439,17 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       {
         phase: "4 · Prototype & Tokens v2",
         status: "Selesai (Perencanaan & Desain)",
-        output: "Brand Hexa-Prism, 30 Tokens WCAG 2.1, foto konteks riil, 29 Mobile + 8 Desktop Full HD (237 reaksi).",
+        output: "Brand Hexa-Prism, 30 Tokens WCAG 2.1, foto konteks riil, 29 Mobile + 8 Desktop Full HD padat informasi (237 reaksi).",
       },
       {
         phase: "5 · Audit QA Internal & Test Plan",
         status: "Selesai (Perencanaan & Desain)",
-        output: "17 render QA v2 (unboundVisibleUi: 0, brokenSelfNav: 0) & protokol Rencana Testing lengkap.",
+        output: "Render QA v2 lengkap (unboundVisibleUi: 0, brokenSelfNav: 0) & protokol Rencana Testing lengkap.",
       },
       {
-        phase: "6 · Uji Pengguna & Validasi Tendik",
+        phase: "6 · Uji Pengguna & Konfirmasi Operasional",
         status: "Rencana Uji (Belum Dijalankan)",
-        output: "Menunggu jadwal uji langsung ke 5 mahasiswa FMIPA + konfirmasi Tendik atas Persona 3 (Bu Retno).",
+        output: "Menunggu jadwal uji usability langsung ke 5 mahasiswa FMIPA + konfirmasi langsung staf Kosek Ibu Ratih & Lab Dr. Cahyo.",
       },
     ],
     tools: [
@@ -664,7 +680,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
         frequencyTag: "Kualitas Sarana & UX",
         points: [
           "Layout Mobile Bento 390×844 & Website Portal 1920×1080 dengan kontras WCAG AAA/AA terukur dan bebas mikroteks.",
-          "Tiket laporan proyektor ungu/AC/alat lab berfoto nyata masuk langsung ke Console Tendik Bu Retno (SLA < 2 jam) + Banding SLA.",
+          "Tiket laporan proyektor ungu/AC/alat lab berfoto nyata masuk langsung ke Console Tendik Ibu Ratih / Lab Dr. Cahyo (SLA < 2 jam) + Banding SLA.",
         ],
       },
     ],
@@ -685,7 +701,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
           "Arsitektur antarmuka, komponen status, dan alur tombol-ke-tujuan seperti apa yang menghilangkan mikroteks HP, mencegah pengulangan ketik saat revisi/rotasi pejabat, serta mempercepat tindak lanjut laporan fasilitas ke tendik?",
       },
       {
-        userPersona: "Staf Verifikator Administrasi & Sarana (Persona Proto · Bu Retno)",
+        userPersona: "Kepala Lab Fisika & Pelayanan Kosek FMIPA (Dr. Cahyo Aji Hapsoro & Ibu Ratih Tetiana R)",
         need: "Menerima berkas surat bersih tanpa bolak-balik revisi manual serta memperoleh bukti foto dan kode ruang pasti atas laporan kerusakan proyektor/kursi/AC.",
         insight: "Tanpa tiket terstruktur dan Auto-Sync pejabat, beban pertanyaan manual mahasiswa menumpuk dan perbaikan sarana B21 kehilangan prioritas SLA.",
         hmw: "Bagaimana kita memampukan Tendik memverifikasi surat atau mengembalikan revisi LB-2 tanpa menghilangkan lampiran serta memproses tiket kerusakan berfoto di bawah SLA 2 jam?",
@@ -701,7 +717,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       figureNumber: "Gambar 3.1",
       title: "Board Riset UCD, Kutipan Wawancara, Persona & Keterlacakan P1–P10 -> F0–F10 (Figma Page 01)",
       caption:
-        "Rangkuman visual lengkap 9 temuan Rauli, 5 temuan Arkan, matriks traceability P1–P10 -> F0–F10, dan catatan jujur Persona Proto Tendik.",
+        "Rangkuman visual lengkap 9 temuan Rauli, 5 temuan Arkan, temuan 3 Mhs Matematika '25, matriks traceability P1–P10 -> F0–F10, & peran Dr. Cahyo + Ibu Ratih.",
       image: "/images/mipa/01_riset_ucd.png",
       specTag: "Page 01 · Riset UCD",
     },
@@ -772,7 +788,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
         children: [
           "Bukti Foto Proyektor Ungu B21-102 + SLA < 2 Jam",
           "Papan Aspirasi Publik Dekanat (Anti Macet EMF/DMF)",
-          "Console Antrean Bu Retno (Persona Proto): ACC, LB-2 & Banding",
+          "Console Antrean Kosek Ibu Ratih & Lab Dr. Cahyo: ACC, LB-2 & SLA <2j",
         ],
       },
     ],
@@ -1045,7 +1061,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
         screen: "Page 07–08 · Kuota Dospem LB-3, Hub PhET, Lapor Foto & Tendik Console",
         stage: "Tahap 3–4 · Pembelajaran & SLA",
         structureNotes: [
-          "Alur checkout kuota 4/4, Split Hub PhET + Locked Exam, hingga Console antrean Tendik Bu Retno.",
+          "Alur checkout kuota 4/4, Split Hub PhET + Locked Exam, hingga Console Kosek Ibu Ratih & Lab Dr. Cahyo.",
         ],
       },
     ],
@@ -1112,7 +1128,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
         id: "fasilitas",
         stageLabel: "FLOW 04 · Lapor Foto & Tendik",
         title: "Tiket Foto Proyektor B21 & Console Tendik SLA < 2 Jam",
-        subtitle: "Kendala proyektor bocor ungu/kuning, AC mati, & aspirasi EMF/DMF langsung masuk antrean Bu Retno disertai bukti foto.",
+        subtitle: "Kendala proyektor bocor ungu/kuning, AC mati, & aspirasi EMF/DMF langsung masuk antrean Kosek (Ibu Ratih) disertai bukti foto.",
         highlightBadge: "Bukti Foto B21 -> SLA Tendik",
         fields: [
           { label: "Bukti Foto Terlampir", value: "Proyektor Ruang B21-102 Bocor Warna Ungu/Kuning (Foto Riil 36:5)" },
@@ -1144,7 +1160,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       },
       {
         aspect: "Usability Testing Lapangan ke Mahasiswa & Validasi Tendik",
-        result: "Belum dilaksanakan. Terjadwal dengan skenario SK-01..04 (Bagian 5.2) serta konfirmasi langsung staf Tendik atas Persona Proto Bu Retno.",
+        result: "Belum dilaksanakan. Terjadwal dengan skenario SK-01..04 (Bagian 5.2) serta konfirmasi langsung staf Kosek Ibu Ratih & Kepala Lab Dr. Cahyo.",
         status: "RENCANA UJI",
       },
     ],
@@ -1186,10 +1202,10 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       objectives: [
         "Menguji kemampuan mahasiswa menemukan jadwal kuliah H-1 dan mengajukan surat RAP ber-Auto-Sync Wadek tanpa bantuan fasilitator ('what user does, not what user says').",
         "Memverifikasi keefektifan Look-Back LB-2 (revisi tanpa ketik ulang), LB-3 (alih slot Dospem penuh 5/5 -> serumpun 3/5), dan LB-4 (ruang alternatif B21-104).",
-        "Mengonfirmasi kesesuaian antarmuka Console Antrean SLA Bu Retno dengan kebiasaan kerja staf Tendik FMIPA nyata.",
+        "Mengonfirmasi kesesuaian antarmuka Console Antrean SLA & Kalibrasi Lab bersama Kosek Ibu Ratih & Dr. Cahyo Aji Hapsoro.",
       ],
       participantStrategy:
-        "Direncanakan melibatkan n = 5 mahasiswa FMIPA lintas departemen (Fisika, Biologi/Bioteknologi, Kimia, Matematika) ditambah 2–3 staf Tendik/akademik FMIPA untuk memvalidasi Persona 3 (Bu Retno) pada tahap uji formatif awal (Bu Shofi Modul UT; `1 - (1 - p)^n`), dan diperbesar ke n >= 12 mahasiswa bila dilanjutkan ke pengukuran benchmark sumatif SUS (Sauro & Lewis, 2016).",
+        "Direncanakan melibatkan n = 5 mahasiswa FMIPA lintas departemen (Fisika, Biologi/Bioteknologi, Kimia, Matematika) ditambah konfirmasi alur kerja staf Kosek Ibu Ratih & Kepala Lab Dr. Cahyo pada tahap uji formatif awal (Bu Shofi Modul UT; `1 - (1 - p)^n`), dan diperbesar ke n >= 12 mahasiswa bila dilanjutkan ke pengukuran benchmark sumatif SUS (Sauro & Lewis, 2016).",
       thinkAloudRules: [
         "Fasilitator hanya membacakan Scenario cerita bebas label UI (tidak menyebut 'Bento', 'Auto-Sync', 'LB-3', atau 'Locked Exam').",
         "Peserta melakukan Think-Aloud (menyuarakan ekspektasi klik & kebingungan) sementara fasilitator mencatat titik macet dan waktu penyelesaian.",
@@ -1293,7 +1309,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
     ],
     nextSteps: [
       "Melampirkan dokumentasi foto bersama narasumber Rauli dan Arkan ke Lampiran B guna menyempurnakan keabsahan data wawancara.",
-      "Melakukan wawancara konfirmasi dengan staf Tendik FMIPA nyata untuk memverifikasi seluruh asumsi pada Persona Proto Bu Retno.",
+      "Melakukan uji operasional antarmuka Console SLA bersama Ibu Ratih Tetiana R (Kosek) & Dr. Cahyo Aji Hapsoro (Kepala Lab Fisika) sebelum rilis kampus.",
       "Menjalankan skenario uji MC-SK1..4 secara tatap muka bersama 5 mahasiswa FMIPA dan mengumpulkan skor SEQ serta SUS Bahasa Indonesia.",
     ],
     realWorldBoundaries: [

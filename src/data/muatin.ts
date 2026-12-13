@@ -15,7 +15,7 @@ export const MUATIN_REPORT: CaseStudyReport = {
     "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?page-id=136%3A2&node-id=138-2&starting-point-node-id=138%3A2",
   figmaDesignUrl: "https://www.figma.com/design/27vPMqE2WHDmyAxaqYftL6/MUATIN",
   figmaDesktopProtoUrl:
-    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?page-id=136%3A2&node-id=215-457&starting-point-node-id=215%3A457",
+    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?page-id=262%3A486&node-id=262-487&starting-point-node-id=262%3A487&scaling=scale-down&content-scaling=fixed&device-frame=false",
   figmaNote:
     "Tahap Perencanaan & Prototipe Hi-Fi Siap Uji — 9 Halaman Figma (Logo Resmi M + Kotak Muatan, 24 Color Variables WCAG AA, 29 Mobile iPhone 14 390×844 & 8 Desktop Full HD 1920×1080 · 297 Reaksi Interaktif). Uji pengguna lapangan terjadwal pada tahap berikutnya.",
   heroSummary:

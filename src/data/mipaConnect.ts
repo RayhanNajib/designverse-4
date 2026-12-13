@@ -15,7 +15,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
     "https://www.figma.com/proto/bUTR72oJgJ6G7YmZ3qM2dd?page-id=1%3A9&node-id=43-155&starting-point-node-id=43%3A155",
   figmaDesignUrl: "https://www.figma.com/design/bUTR72oJgJ6G7YmZ3qM2dd",
   figmaDesktopProtoUrl:
-    "https://www.figma.com/proto/bUTR72oJgJ6G7YmZ3qM2dd?page-id=1%3A9&node-id=44-800&starting-point-node-id=44%3A800",
+    "https://www.figma.com/proto/bUTR72oJgJ6G7YmZ3qM2dd?page-id=91%3A983&node-id=91-984&starting-point-node-id=91%3A984&scaling=scale-down&content-scaling=fixed&device-frame=false",
   figmaNote:
     "Tahap Perencanaan & Prototipe v2 Siap Uji — 9 Halaman Figma (Brand Hexa-Prism, 30 Color Variables WCAG 2.1, 9 CompSets, 29 Mobile Bento 390×844 & 8 Portal Web Full HD 1920×1080 · 237 Reaksi Interaktif). Uji pengguna lapangan belum dijalankan (lihat Bab 5.2).",
   heroSummary:

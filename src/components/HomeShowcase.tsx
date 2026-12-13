@@ -17,7 +17,9 @@ import {
   GraduationCap,
   Layers,
   Mail,
+  Monitor,
   Palette,
+  Smartphone,
   Sparkles,
   Truck,
 } from "lucide-react";
@@ -27,6 +29,7 @@ import { MIPA_CONNECT_REPORT } from "@/data/mipaConnect";
 import { withBasePath } from "@/lib/paths";
 import { FadeInSection, InteractiveCardShell } from "./MotionPrimitives";
 import { MipaConnectLogo, MuatinLogo } from "./Logos";
+import { MacBookMockup } from "./DeviceMockups";
 import { ImageLightbox, type LightboxImageItem } from "./ImageLightbox";
 
 const REPORT_CHAPTERS = [
@@ -528,8 +531,8 @@ export function HomeShowcase() {
           {/* Two Main Project Cards with Enlarged Clickable Previews */}
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
             {/* PROJECT 1: MUATIN (INDUSTRI) */}
-            <InteractiveCardShell className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-6 shadow-xs transition-colors hover:border-orange-300 sm:p-8">
-              <div>
+            <InteractiveCardShell className="flex min-w-0 flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-5 shadow-xs transition-colors hover:border-orange-300 sm:p-8">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <MuatinLogo />
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-800">
@@ -542,49 +545,56 @@ export function HomeShowcase() {
                   {MUATIN_REPORT.heroSummary}
                 </p>
 
-                {/* Enlarged Interactive Dual Preview Stage */}
-                <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-3">
-                  <div className="grid grid-cols-12 items-stretch gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => openHomeLightbox(muatinCardPreviews, 0)}
-                      className="group relative col-span-8 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-left focus:outline-none focus:ring-2 focus:ring-orange-600"
-                    >
-                      <img
-                        src={withBasePath("/images/muatin/09_d00_hero_web.png")}
-                        alt="Portal Web Full HD Muatin"
-                        className="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-56"
-                      />
-                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-slate-900/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
-                        <Expand className="h-3 w-3" /> Desktop 1920px
-                      </span>
-                    </button>
+                {/* Full MacBook Pro 16:9 Preview + Quick Mobile & Flowchart Switchers */}
+                <div className="mt-5 rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-4">
+                  <MacBookMockup
+                    src="/images/muatin/09_d00_hero_web.png"
+                    alt="Portal Web Full HD Muatin dalam Mockup MacBook"
+                    chromeUrl="muatin.id/portal · Full HD 1920×1080"
+                    badgeText="MacBook · Desktop 1920×1080"
+                    onClick={() => openHomeLightbox(muatinCardPreviews, 0)}
+                    priority
+                  />
+
+                  <div className="mt-3.5 grid grid-cols-1 gap-2.5 border-t border-stone-100 pt-3 sm:grid-cols-2">
                     <button
                       type="button"
                       onClick={() => openHomeLightbox(muatinCardPreviews, 1)}
-                      className="group relative col-span-4 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-left focus:outline-none focus:ring-2 focus:ring-orange-600"
+                      className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-2 text-left transition-colors hover:border-orange-300 hover:bg-orange-50/40"
                     >
                       <img
                         src={withBasePath("/images/muatin/09_m02_pilih_armada.png")}
-                        alt="Mobile Pilih Armada 3 Dek Muatin"
-                        className="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-[1.04] sm:h-56"
+                        alt="Mobile Muatin iPhone 14"
+                        className="h-11 w-6 shrink-0 rounded border border-stone-300 bg-white object-cover object-top"
                       />
-                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-orange-800/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white">
-                        <Expand className="h-2.5 w-2.5" /> 390px
-                      </span>
+                      <div className="min-w-0">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-700">
+                          <Smartphone className="h-3 w-3" /> Mobile 390px
+                        </span>
+                        <p className="truncate text-[11px] font-semibold text-slate-800">
+                          iPhone 14 · 3 Dek
+                        </p>
+                      </div>
                     </button>
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-stone-100 pt-2">
-                    <span className="text-[11px] font-medium text-slate-500">
-                      Klik gambar untuk memperbesar · Termasuk Sitemap &amp; User Flow
-                    </span>
+
                     <button
                       type="button"
                       onClick={() => openHomeLightbox(muatinCardPreviews, 2)}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-orange-700 hover:underline"
+                      className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-2 text-left transition-colors hover:border-orange-300 hover:bg-orange-50/40"
                     >
-                      <GitBranch className="h-3 w-3" />
-                      <span>Lihat Sitemap &amp; Flow</span>
+                      <img
+                        src={withBasePath("/images/muatin/02_sitemap_userflow.png")}
+                        alt="Sitemap & User Flow Muatin"
+                        className="h-11 w-14 shrink-0 rounded border border-stone-300 bg-white object-cover"
+                      />
+                      <div className="min-w-0">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-700">
+                          <GitBranch className="h-3 w-3" /> Flowchart
+                        </span>
+                        <p className="truncate text-[11px] font-semibold text-slate-800">
+                          Sitemap &amp; Look-Back
+                        </p>
+                      </div>
                     </button>
                   </div>
                 </div>
@@ -646,15 +656,16 @@ export function HomeShowcase() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-orange-500 hover:text-orange-800"
                 >
-                  <span>Portal Web 1920px</span>
+                  <Monitor className="h-3.5 w-3.5 text-orange-700" />
+                  <span>Play MacBook Proto</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </InteractiveCardShell>
 
             {/* PROJECT 2: MIPA CONNECT (PENDIDIKAN) */}
-            <InteractiveCardShell className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-6 shadow-xs transition-colors hover:border-emerald-300 sm:p-8">
-              <div>
+            <InteractiveCardShell className="flex min-w-0 flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-5 shadow-xs transition-colors hover:border-emerald-300 sm:p-8">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <MipaConnectLogo />
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">
@@ -667,49 +678,56 @@ export function HomeShowcase() {
                   {MIPA_CONNECT_REPORT.heroSummary}
                 </p>
 
-                {/* Enlarged Interactive Dual Preview Stage */}
-                <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-3">
-                  <div className="grid grid-cols-12 items-stretch gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => openHomeLightbox(mipaCardPreviews, 0)}
-                      className="group relative col-span-8 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-left focus:outline-none focus:ring-2 focus:ring-emerald-700"
-                    >
-                      <img
-                        src={withBasePath("/images/mipa/09_d00_hero_web.png")}
-                        alt="Portal Web Full HD MIPA Connect"
-                        className="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-56"
-                      />
-                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-[#062E22]/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
-                        <Expand className="h-3 w-3" /> Desktop 1920px
-                      </span>
-                    </button>
+                {/* Full MacBook Pro 16:9 Preview + Quick Mobile & Flowchart Switchers */}
+                <div className="mt-5 rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-4">
+                  <MacBookMockup
+                    src="/images/mipa/09_d00_hero_web.png"
+                    alt="Portal Web Full HD MIPA Connect dalam Mockup MacBook"
+                    chromeUrl="mipaconnect.fmipa.um.ac.id · Full HD 1920×1080"
+                    badgeText="MacBook · Desktop 1920×1080"
+                    onClick={() => openHomeLightbox(mipaCardPreviews, 0)}
+                    priority
+                  />
+
+                  <div className="mt-3.5 grid grid-cols-1 gap-2.5 border-t border-stone-100 pt-3 sm:grid-cols-2">
                     <button
                       type="button"
                       onClick={() => openHomeLightbox(mipaCardPreviews, 1)}
-                      className="group relative col-span-4 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-left focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                      className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-2 text-left transition-colors hover:border-emerald-400 hover:bg-emerald-50/40"
                     >
                       <img
                         src={withBasePath("/images/mipa/09_m01_bento_home.png")}
-                        alt="Mobile Bento Beranda MIPA Connect"
-                        className="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-[1.04] sm:h-56"
+                        alt="Mobile MIPA Connect iPhone 14"
+                        className="h-11 w-6 shrink-0 rounded border border-stone-300 bg-white object-cover object-top"
                       />
-                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-emerald-800/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white">
-                        <Expand className="h-2.5 w-2.5" /> 390px
-                      </span>
+                      <div className="min-w-0">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-emerald-800">
+                          <Smartphone className="h-3 w-3" /> Mobile 390px
+                        </span>
+                        <p className="truncate text-[11px] font-semibold text-slate-800">
+                          iPhone 14 · Bento H-1
+                        </p>
+                      </div>
                     </button>
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-stone-100 pt-2">
-                    <span className="text-[11px] font-medium text-slate-500">
-                      Klik gambar untuk memperbesar · Termasuk 4 Jalur Look-Back
-                    </span>
+
                     <button
                       type="button"
                       onClick={() => openHomeLightbox(mipaCardPreviews, 2)}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-800 hover:underline"
+                      className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-2 text-left transition-colors hover:border-emerald-400 hover:bg-emerald-50/40"
                     >
-                      <GitBranch className="h-3 w-3" />
-                      <span>Lihat Sitemap &amp; Flow</span>
+                      <img
+                        src={withBasePath("/images/mipa/02_sitemap_userflow.png")}
+                        alt="Sitemap & User Flow MIPA Connect"
+                        className="h-11 w-14 shrink-0 rounded border border-stone-300 bg-white object-cover"
+                      />
+                      <div className="min-w-0">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-emerald-800">
+                          <GitBranch className="h-3 w-3" /> Flowchart
+                        </span>
+                        <p className="truncate text-[11px] font-semibold text-slate-800">
+                          4 Jalur Look-Back
+                        </p>
+                      </div>
                     </button>
                   </div>
                 </div>
@@ -771,7 +789,8 @@ export function HomeShowcase() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:text-emerald-900"
                 >
-                  <span>Portal Web 1920px</span>
+                  <Monitor className="h-3.5 w-3.5 text-emerald-800" />
+                  <span>Play MacBook Proto</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>

@@ -24,13 +24,13 @@ export const COURSE_META = {
   figmaMuatinDesignUrl:
     "https://www.figma.com/design/27vPMqE2WHDmyAxaqYftL6/MUATIN",
   figmaMuatinDesktopProtoUrl:
-    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?page-id=136%3A2&node-id=215-457&starting-point-node-id=215%3A457",
+    "https://www.figma.com/proto/27vPMqE2WHDmyAxaqYftL6/MUATIN?page-id=262%3A486&node-id=262-487&starting-point-node-id=262%3A487&scaling=scale-down&content-scaling=fixed&device-frame=false",
   figmaMipaDesignUrl:
     "https://www.figma.com/design/bUTR72oJgJ6G7YmZ3qM2dd",
   figmaMipaMobileProtoUrl:
     "https://www.figma.com/proto/bUTR72oJgJ6G7YmZ3qM2dd?page-id=1%3A9&node-id=43-155&starting-point-node-id=43%3A155",
   figmaMipaDesktopProtoUrl:
-    "https://www.figma.com/proto/bUTR72oJgJ6G7YmZ3qM2dd?page-id=1%3A9&node-id=44-800&starting-point-node-id=44%3A800",
+    "https://www.figma.com/proto/bUTR72oJgJ6G7YmZ3qM2dd?page-id=91%3A983&node-id=91-984&starting-point-node-id=91%3A984&scaling=scale-down&content-scaling=fixed&device-frame=false",
 };
 
 export const TEAM_MEMBERS: TeamMember[] = [

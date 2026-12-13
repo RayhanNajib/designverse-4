@@ -9,7 +9,7 @@ export function StudioMark({ className = "h-8 w-8" }: { className?: string }) {
       fill="none"
       aria-hidden="true"
     >
-      <rect x="2" y="2" width="28" height="28" rx="8" fill="#C2410C" />
+      <rect x="2" y="2" width="28" height="28" rx="8" fill="#B14612" />
       <rect
         x="3"
         y="3"
@@ -17,7 +17,7 @@ export function StudioMark({ className = "h-8 w-8" }: { className?: string }) {
         height="26"
         rx="7"
         stroke="#FDBA74"
-        strokeOpacity="0.35"
+        strokeOpacity="0.4"
         strokeWidth="1"
       />
       <g
@@ -33,6 +33,9 @@ export function StudioMark({ className = "h-8 w-8" }: { className?: string }) {
   );
 }
 
+/**
+ * Logo Resmi Muatin disinkronkan 100% dengan Figma (Logo Mark: M + Kotak Muatan Pentagon Terakota #B14612).
+ */
 export function MuatinLogo({ showWordmark = true }: { showWordmark?: boolean }) {
   return (
     <div className="inline-flex items-center gap-3">
@@ -41,26 +44,39 @@ export function MuatinLogo({ showWordmark = true }: { showWordmark?: boolean }) 
         viewBox="0 0 44 44"
         className="h-11 w-11 shrink-0"
         fill="none"
-        aria-label="Logo Resmi Muatin"
+        aria-label="Logo Resmi Muatin (M + Kotak Muatan)"
       >
-        <rect x="2" y="2" width="40" height="40" rx="12" fill="#FFF7ED" stroke="#FDBA74" strokeWidth="1.5" />
-        <rect x="7" y="7" width="30" height="30" rx="9" fill="#C2410C" />
+        <rect x="2" y="2" width="40" height="40" rx="11.5" fill="#B14612" />
+        {/* Pentagon Kotak Muatan Outline */}
         <path
-          d="M14 27V18.5L18.5 15.5L22 21.5L25.5 15.5L30 18.5V27"
+          d="M22 10.2L32.8 16.9V29.8C32.8 31.1 31.8 32.1 30.5 32.1H13.5C12.2 32.1 11.2 31.1 11.2 29.8V16.9L22 10.2Z"
           stroke="#FFFFFF"
-          strokeWidth="2.3"
+          strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="15" cy="29.5" r="2" fill="#FED7AA" />
-        <circle cx="29" cy="29.5" r="2" fill="#FED7AA" />
+        {/* Inisial Huruf M di dalam Kotak Muatan */}
+        <path
+          d="M16.2 24.4V17.7L22 22.3L27.8 17.7V24.4"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Garis Alas Muatan Horizontal */}
+        <path
+          d="M17.2 28H26.8"
+          stroke="#FFFFFF"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
       </svg>
       {showWordmark && (
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-lg font-bold tracking-tight text-slate-900">Muatin</span>
-            <span className="rounded-full bg-orange-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-orange-800">
-              Logo Final
+            <span className="rounded-full bg-orange-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-orange-900">
+              Logo Resmi Figma
             </span>
           </div>
           <p className="text-xs text-slate-500">Logistik Angkutan Barang &amp; Pick-Up</p>
@@ -120,14 +136,12 @@ export function MipaConnectLogo({ showWordmark = true }: { showWordmark?: boolea
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-lg font-bold tracking-tight text-slate-900">MIPA Connect</span>
             <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-900">
-              Hexa-Prism Final
+              Hexa-Prism v2
             </span>
           </div>
-          <p className="text-xs text-slate-500">Ekosistem Sains &amp; Layanan FMIPA UM</p>
+          <p className="text-xs text-slate-500">Portal Terpadu Sains &amp; Akademik FMIPA UM</p>
         </div>
       )}
     </div>
   );
 }
-
-export const MipaConnectPlaceholderLogo = MipaConnectLogo;

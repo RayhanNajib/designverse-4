@@ -8,12 +8,16 @@ import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  ClipboardCheck,
   Compass,
+  Expand,
   FileText,
   FolderGit2,
+  GitBranch,
   GraduationCap,
   Layers,
   Mail,
+  Palette,
   Sparkles,
   Truck,
 } from "lucide-react";
@@ -23,20 +27,94 @@ import { MIPA_CONNECT_REPORT } from "@/data/mipaConnect";
 import { withBasePath } from "@/lib/paths";
 import { FadeInSection, InteractiveCardShell } from "./MotionPrimitives";
 import { MipaConnectLogo, MuatinLogo } from "./Logos";
+import { ImageLightbox, type LightboxImageItem } from "./ImageLightbox";
 
 const REPORT_CHAPTERS = [
-  { num: "Bab 1", title: "Project Overview", desc: "Ringkasan Empathize-Testing, durasi, role, tools relevan." },
-  { num: "Bab 2", title: "Background", desc: "Akar masalah & ringkasan Empathize + Define." },
-  { num: "Bab 3", title: "Research", desc: "Data primer/sekunder, Affinity, Observasi, POV, HMW & RQ." },
-  { num: "Bab 4", title: "Solution", desc: "Sitemap, User Flow + Look-Back, Design System Primer/Sekunder, Low-Fi." },
-  { num: "Bab 5", title: "Testing & Iterasi", desc: "Validasi alur tugas & perbaikan visual Before-After." },
-  { num: "Penutup", title: "Future Impact", desc: "Dampak jangka pendek & menengah berbasis fitur." },
+  { num: "Bab 1", title: "Project Overview", desc: "Ringkasan Empathize–Prototype, peta fase (Testing berstatus Rencana), durasi, role, tools." },
+  { num: "Bab 2", title: "Background", desc: "Akar masalah lapangan, tabel realitas pengguna sebelum sistem, & rumusan masalah desain." },
+  { num: "Bab 3", title: "Research & Batasan", desc: "Wawancara primer + status bukti foto, Competitive Analysis, Affinity, POV/HMW/RQ, & Limitasi Data." },
+  { num: "Bab 4", title: "Solution & Tokens", desc: "Scope Restraint, Sitemap & User Flow Visual, Design Tokens (Primitive->Semantic), Low-Fi, & Mockup." },
+  { num: "Bab 5", title: "Audit & Rencana Uji", desc: "Sebatas Perencanaan: Validasi internal Figma & protokol Usability Test Plan siap eksekusi." },
+  { num: "Penutup–D", title: "Impact, Pustaka & Lampiran", desc: "Dampak bertahap, referensi APA 7, Interview Guide, log foto menyusul, & instrumen SUS kosong." },
 ];
+
+type ArchTab = "riset" | "flow" | "tokens" | "lowfi";
+
+const ARCH_PREVIEW_ITEMS: Record<
+  "muatin" | "mipa",
+  Record<ArchTab, { label: string; title: string; subtitle: string; image: string; specTag: string }>
+> = {
+  muatin: {
+    riset: {
+      label: "01 · Riset & Persona",
+      title: "Muatin — Riset Lapangan (Pak Rendy, Inggrid, Hafiz) & Persona",
+      subtitle: "Konsultasi Ibu Shofi, Competitive Analysis vs eksisting, POV/HMW, serta Persona Customer & Mitra Driver.",
+      image: "/images/muatin/01_riset_ucd.png",
+      specTag: "Muatin · Page 01",
+    },
+    flow: {
+      label: "02 · Sitemap & User Flow",
+      title: "Muatin — Sitemap 5 Tab & User Flow Formal Ber-Look-Back",
+      subtitle: "Hierarki 5 tab + flowchart Oval Start/End, Decision < >, serta pemulihan error pencarian driver 05c.",
+      image: "/images/muatin/02_sitemap_userflow.png",
+      specTag: "Muatin · Page 02",
+    },
+    tokens: {
+      label: "03 · Design Tokens & WCAG",
+      title: "Muatin — 24 Color Variables Terakota & Audit Kontras WCAG AA/AAA",
+      subtitle: "Skala warna terakota #B14612, slate #0B1424, token status, & tabel rasio kontras terverifikasi.",
+      image: "/images/muatin/03_color_foundation.png",
+      specTag: "Muatin · Page 03",
+    },
+    lowfi: {
+      label: "05 · Low-Fi Wireframe",
+      title: "Muatin — Wireframe Grayscale iPhone 14 Beranotasi (704×844)",
+      subtitle: "Kerangka skeleton rute, daftar muatan Kasur/Kardus/Kursi, & anotasi safe-area sebelum pewarnaan.",
+      image: "/images/muatin/05_lowfi_mobile.png",
+      specTag: "Muatin · Page 05",
+    },
+  },
+  mipa: {
+    riset: {
+      label: "01 · Riset & Keterlacakan",
+      title: "MIPA Connect — Riset Rauli & Arkan + Matriks P1–P10 -> F0–F10",
+      subtitle: "Sintesis 9 kendala Fisika '25 & 5 kendala Biotek '24, traceability penuh, serta flag Persona Proto Tendik.",
+      image: "/images/mipa/01_riset_ucd.png",
+      specTag: "MIPA Connect · Page 01",
+    },
+    flow: {
+      label: "02 · Sitemap & User Flow",
+      title: "MIPA Connect — Sitemap 5 Tab & User Flow 4 Jalur Look-Back",
+      subtitle: "Flowchart lengkap bersimbol baku mencakup LB-1 Login, LB-2 Rotasi Wadek, LB-3 Dospem, & LB-4 Ruang.",
+      image: "/images/mipa/02_sitemap_userflow.png",
+      specTag: "MIPA Connect · Page 02",
+    },
+    tokens: {
+      label: "03 · Design Tokens & WCAG",
+      title: "MIPA Connect — 30 Variables Herbarium Obsidian × Alabaster & WCAG",
+      subtitle: "Token dua lapis terikat penuh, 3 elevasi bayangan, dan 12 pasangan uji kontras (plus larangan kuning/putih).",
+      image: "/images/mipa/03_b2_tokens_wcag.png",
+      specTag: "MIPA Connect · Page 03",
+    },
+    lowfi: {
+      label: "04 · Wireframe & Low-Fi",
+      title: "MIPA Connect — Wireframe Library Grayscale (17 Komponen)",
+      subtitle: "Kit monokrom fokus ring 2dp, slot error look-back, Dropzone foto proyektor, & segel Hexa-Prism.",
+      image: "/images/mipa/04_wireframe_lib.png",
+      specTag: "MIPA Connect · Page 04",
+    },
+  },
+};
 
 export function HomeShowcase() {
   const [activeMemberIdx, setActiveMemberIdx] = useState(0);
   const [previewProject, setPreviewProject] = useState<"muatin" | "mipa">("muatin");
   const [previewStageIdx, setPreviewStageIdx] = useState(0);
+  const [archProject, setArchProject] = useState<"muatin" | "mipa">("muatin");
+  const [archTab, setArchTab] = useState<ArchTab>("flow");
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [lightboxList, setLightboxList] = useState<LightboxImageItem[]>([]);
+
   const shouldReduceMotion = useReducedMotion();
 
   const activeMember = TEAM_MEMBERS[activeMemberIdx];
@@ -46,8 +124,64 @@ export function HomeShowcase() {
       : MIPA_CONNECT_REPORT.bab4Solution.interactiveStages;
   const currentStage = currentDemoStages[previewStageIdx] ?? currentDemoStages[0];
 
+  const activeArchCard = ARCH_PREVIEW_ITEMS[archProject][archTab];
+
+  const openHomeLightbox = (items: LightboxImageItem[], startIndex: number) => {
+    setLightboxList(items);
+    setLightboxIdx(startIndex);
+  };
+
+  const muatinCardPreviews: LightboxImageItem[] = [
+    {
+      image: "/images/muatin/09_d00_hero_web.png",
+      title: "Muatin · Portal Website Full HD (1920×1080)",
+      subtitle: "Hero Gateway bertema Terakota dengan Logo Resmi M + Kotak Muatan (#B14612) dan bilah pesan cepat.",
+      specTag: "Desktop Full HD",
+    },
+    {
+      image: "/images/muatin/09_m02_pilih_armada.png",
+      title: "Muatin · Mobile Pilih Armada 3 Dek [Muat ✓] (390×844)",
+      subtitle: "Rekomendasi terurut 2 Dek [Kurang], 3 Dek [Muat ✓ Rp98rb] dengan foto unit bak & dimensi nyata.",
+      specTag: "Mobile iPhone 14",
+    },
+    {
+      image: "/images/muatin/02_sitemap_userflow.png",
+      title: "Muatin · Sitemap 5 Tab & User Flow Formal",
+      subtitle: "Peta halaman terpadu berserta jalur Decision < > dan Look-Back dari 05c kembali ke 01/02.",
+      specTag: "Arsitektur UCD",
+    },
+  ];
+
+  const mipaCardPreviews: LightboxImageItem[] = [
+    {
+      image: "/images/mipa/09_d00_hero_web.png",
+      title: "MIPA Connect · Website Gateway Full HD (1920×1080)",
+      subtitle: "Split Bento Observatory dengan foto Gedung Sains FMIPA UM, Jadwal Besok Live, & Stempel QR TTE.",
+      specTag: "Desktop Full HD",
+    },
+    {
+      image: "/images/mipa/09_m01_bento_home.png",
+      title: "MIPA Connect · Mobile Bento Beranda & Jadwal H-1 (390×844)",
+      subtitle: "Tipografi legibel >=14px bebas mikroteks dengan kartu Hero Obsidian dan 4 layanan cepat.",
+      specTag: "Mobile iPhone 14",
+    },
+    {
+      image: "/images/mipa/02_sitemap_userflow.png",
+      title: "MIPA Connect · Sitemap 5 Tab & User Flow 4 Look-Back",
+      subtitle: "Flowchart lengkap mencakup Auto-Sync rotasi Wadek (LB-2), Kuota Dospem 5/5 (LB-3), & Ruang B21 (LB-4).",
+      specTag: "Arsitektur UCD",
+    },
+  ];
+
   return (
     <div className="editorial-grid min-h-screen">
+      <ImageLightbox
+        items={lightboxList}
+        activeIndex={lightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        onNavigate={(next) => setLightboxIdx(next)}
+      />
+
       {/* HERO SECTION */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -72,7 +206,7 @@ export function HomeShowcase() {
             >
               Merancang Sistem Digital yang{" "}
               <span className="bg-gradient-to-r from-orange-700 via-orange-600 to-teal-700 bg-clip-text text-transparent">
-                Jelas, Terlacak, & Manusiawi.
+                Jelas, Terlacak, &amp; Manusiawi.
               </span>
             </motion.h1>
 
@@ -82,39 +216,51 @@ export function HomeShowcase() {
               transition={{ duration: 0.5, delay: 0.16 }}
               className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
             >
-              Portofolio dan dokumentasi laporan terstruktur metodologi{" "}
+              Portofolio dan dokumentasi perencanaan lengkap metodologi{" "}
               <strong className="font-semibold text-slate-900">User-Centered Design (UCD)</strong>{" "}
               Kelompok 4 di bawah bimbingan{" "}
-              <strong className="font-semibold text-slate-900">{COURSE_META.lecturer}</strong>. Memuat dua studi kasus riil bertema{" "}
+              <strong className="font-semibold text-slate-900">{COURSE_META.lecturer}</strong> Memuat dua studi kasus riil bertema{" "}
               <span className="font-semibold text-orange-800">Industri (Muatin)</span> dan{" "}
-              <span className="font-semibold text-teal-800">Pendidikan (MIPA Connect)</span>.
+              <span className="font-semibold text-teal-800">Pendidikan (MIPA Connect)</span> lengkap mulai riset primer hingga desain sistem &amp; rencana uji.
             </motion.p>
+
+            {/* Transparent Planning Status Strip */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.2 }}
+              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50/90 px-3.5 py-2 text-xs font-semibold text-amber-950"
+            >
+              <ClipboardCheck className="h-4 w-4 shrink-0 text-amber-700" />
+              <span>{COURSE_META.planningScopeBadge} (Uji Lapangan Terjadwal di Bab 5.2)</span>
+            </motion.div>
 
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-7 flex flex-wrap items-center gap-3.5"
             >
               <a
                 href="#work"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-orange-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-orange-800"
               >
-                <span>Buka 2 Studi Kasus UCD</span>
+                <span>Buka 2 Laporan &amp; Preview</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#about"
+                href="#architecture-preview"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-all hover:border-slate-400 hover:bg-stone-50"
               >
-                <span>Profil Tim & Riset</span>
+                <GitBranch className="h-4 w-4 text-orange-700" />
+                <span>Preview Sitemap, Flow &amp; Token</span>
               </a>
             </motion.div>
 
-            {/* Inspiration attribution strip */}
+            {/* Attribution / Alignment Strip */}
             <div className="mt-9 border-t border-stone-200/80 pt-5">
               <p className="font-mono text-[11px] font-semibold tracking-wide text-slate-500">
-                Pola Portofolio Next.js · Referensi Evavic44/portfolio-ideas
+                Pola Portofolio Next.js · Selaras Standar Akademik &amp; Industri
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {PORTFOLIO_INSPIRATIONS.map((ref) => (
@@ -145,7 +291,7 @@ export function HomeShowcase() {
                     SPOTLIGHT TIM KELOMPOK 4
                   </p>
                   <p className="text-sm font-semibold text-slate-900">
-                    4 Peneliti & Perancang UCD
+                    4 Peneliti &amp; Perancang UCD
                   </p>
                 </div>
                 <span className="rounded-full bg-stone-100 px-3 py-1 font-mono text-[11px] font-medium text-slate-700">
@@ -226,27 +372,27 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* SECTION 01: WORK (2 CASE STUDIES + INTERACTIVE MINI EXPLORER) */}
+      {/* SECTION 01: WORK (2 LARGE SHOWCASE CASE STUDIES + ARCHITECTURE PREVIEW + SIMULATION) */}
       <section id="work" className="scroll-mt-24 border-t border-stone-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="font-mono text-xs font-semibold text-orange-700">
-                  01. Work & Case Study Reports
+                  01. Work &amp; Planning Reports
                 </p>
                 <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                  Dua Proyek UCD Terstruktur Seperti Laporan
+                  Dua Proyek UCD dengan Laporan Lengkap &amp; Pratinjau Besar
                 </h2>
               </div>
               <p className="max-w-md text-sm text-slate-600">
-                Setiap proyek disusun lengkap mengikuti sistematika{" "}
-                <strong className="font-semibold text-slate-900">Bab 1 - Bab 5 & Penutup</strong> untuk memudahkan review desain sekaligus pembacaan laporan kuliah.
+                Seluruh perencanaan tampil terbuka mengikuti kaidah{" "}
+                <strong className="font-semibold text-slate-900">Bab 1–5 + Penutup, Pustaka &amp; Lampiran</strong>; klik gambar mana pun untuk membuka resolusi penuh.
               </p>
             </div>
           </FadeInSection>
 
-          {/* Two Main Cards */}
+          {/* Two Main Project Cards with Enlarged Clickable Previews */}
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
             {/* PROJECT 1: MUATIN (INDUSTRI) */}
             <InteractiveCardShell className="flex flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-6 shadow-xs transition-colors hover:border-orange-300 sm:p-8">
@@ -263,18 +409,50 @@ export function HomeShowcase() {
                   {MUATIN_REPORT.heroSummary}
                 </p>
 
-                <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-2">
-                  <div className="grid grid-cols-2 gap-2">
-                    <img
-                      src={withBasePath("/images/muatin/09_d00_hero_web.png")}
-                      alt="Portal Web Full HD Muatin"
-                      className="h-28 w-full rounded-xl object-cover object-top"
-                    />
-                    <img
-                      src={withBasePath("/images/muatin/09_m02_pilih_armada.png")}
-                      alt="Mobile Pilih Armada 3 Dek Muatin"
-                      className="h-28 w-full rounded-xl object-cover object-top"
-                    />
+                {/* Enlarged Interactive Dual Preview Stage */}
+                <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-3">
+                  <div className="grid grid-cols-12 items-stretch gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => openHomeLightbox(muatinCardPreviews, 0)}
+                      className="group relative col-span-8 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-left focus:outline-none focus:ring-2 focus:ring-orange-600"
+                    >
+                      <img
+                        src={withBasePath("/images/muatin/09_d00_hero_web.png")}
+                        alt="Portal Web Full HD Muatin"
+                        className="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-56"
+                      />
+                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-slate-900/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
+                        <Expand className="h-3 w-3" /> Desktop 1920px
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openHomeLightbox(muatinCardPreviews, 1)}
+                      className="group relative col-span-4 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-left focus:outline-none focus:ring-2 focus:ring-orange-600"
+                    >
+                      <img
+                        src={withBasePath("/images/muatin/09_m02_pilih_armada.png")}
+                        alt="Mobile Pilih Armada 3 Dek Muatin"
+                        className="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-[1.04] sm:h-56"
+                      />
+                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-orange-800/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white">
+                        <Expand className="h-2.5 w-2.5" /> 390px
+                      </span>
+                    </button>
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-stone-100 pt-2">
+                    <span className="text-[11px] font-medium text-slate-500">
+                      Klik gambar untuk memperbesar · Termasuk Sitemap &amp; User Flow
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => openHomeLightbox(muatinCardPreviews, 2)}
+                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-orange-700 hover:underline"
+                    >
+                      <GitBranch className="h-3 w-3" />
+                      <span>Lihat Sitemap &amp; Flow</span>
+                    </button>
                   </div>
                 </div>
 
@@ -289,16 +467,16 @@ export function HomeShowcase() {
                   </div>
                   <div className="rounded-xl border border-stone-200 bg-white p-3">
                     <span className="font-mono text-[11px] font-semibold text-orange-700">
-                      Arsitektur Figma
+                      Status Perencanaan
                     </span>
                     <p className="mt-1 font-medium text-slate-800">
-                      29 Mobile + 8 Desktop Full HD · 297 Reaksi
+                      24 Token WCAG · 29 Mob + 8 Web (Belum Uji User)
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {["Notch Safe-Area 48pt", "24 Token WCAG AA", "Flow Button -> Goal", "Multi-Order & Banding"].map(
+                  {["Logo M + Kotak Muatan", "24 Token WCAG AA", "Sitemap & Look-Back", "Test Plan Bab 5.2"].map(
                     (tag) => (
                       <span
                         key={tag}
@@ -317,7 +495,7 @@ export function HomeShowcase() {
                   className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-orange-800 sm:flex-none"
                 >
                   <FileText className="h-4 w-4" />
-                  <span>Buka Laporan</span>
+                  <span>Buka Laporan Lengkap</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
@@ -356,18 +534,50 @@ export function HomeShowcase() {
                   {MIPA_CONNECT_REPORT.heroSummary}
                 </p>
 
-                <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-2">
-                  <div className="grid grid-cols-2 gap-2">
-                    <img
-                      src={withBasePath("/images/mipa/09_d00_hero_web.png")}
-                      alt="Portal Web Full HD MIPA Connect"
-                      className="h-28 w-full rounded-xl object-cover object-top"
-                    />
-                    <img
-                      src={withBasePath("/images/mipa/09_m01_bento_home.png")}
-                      alt="Mobile Bento Beranda MIPA Connect"
-                      className="h-28 w-full rounded-xl object-cover object-top"
-                    />
+                {/* Enlarged Interactive Dual Preview Stage */}
+                <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-3">
+                  <div className="grid grid-cols-12 items-stretch gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => openHomeLightbox(mipaCardPreviews, 0)}
+                      className="group relative col-span-8 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-left focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                    >
+                      <img
+                        src={withBasePath("/images/mipa/09_d00_hero_web.png")}
+                        alt="Portal Web Full HD MIPA Connect"
+                        className="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-56"
+                      />
+                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-[#062E22]/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
+                        <Expand className="h-3 w-3" /> Desktop 1920px
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openHomeLightbox(mipaCardPreviews, 1)}
+                      className="group relative col-span-4 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-left focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                    >
+                      <img
+                        src={withBasePath("/images/mipa/09_m01_bento_home.png")}
+                        alt="Mobile Bento Beranda MIPA Connect"
+                        className="h-48 w-full object-contain transition-transform duration-300 group-hover:scale-[1.04] sm:h-56"
+                      />
+                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-emerald-800/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-white">
+                        <Expand className="h-2.5 w-2.5" /> 390px
+                      </span>
+                    </button>
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-stone-100 pt-2">
+                    <span className="text-[11px] font-medium text-slate-500">
+                      Klik gambar untuk memperbesar · Termasuk 4 Jalur Look-Back
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => openHomeLightbox(mipaCardPreviews, 2)}
+                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-800 hover:underline"
+                    >
+                      <GitBranch className="h-3 w-3" />
+                      <span>Lihat Sitemap &amp; Flow</span>
+                    </button>
                   </div>
                 </div>
 
@@ -382,16 +592,16 @@ export function HomeShowcase() {
                   </div>
                   <div className="rounded-xl border border-stone-200 bg-white p-3">
                     <span className="font-mono text-[11px] font-semibold text-emerald-800">
-                      Arsitektur v2
+                      Status Perencanaan
                     </span>
                     <p className="mt-1 font-medium text-slate-800">
-                      29 Mobile + 8 Desktop Full HD · 237 Reaksi
+                      30 Token WCAG · 29 Mob + 8 Web (Belum Uji User)
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {["Hexa-Prism Logo", "30 Token WCAG", "Flow Button -> Goal", "4 Jalur Look-Back"].map(
+                  {["Hexa-Prism Logo", "30 Token WCAG 2.1", "Sitemap & LB-1..LB-4", "Test Plan Bab 5.2"].map(
                     (tag) => (
                       <span
                         key={tag}
@@ -410,7 +620,7 @@ export function HomeShowcase() {
                   className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#062E22] sm:flex-none"
                 >
                   <FileText className="h-4 w-4" />
-                  <span>Buka Laporan</span>
+                  <span>Buka Laporan Lengkap</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
@@ -435,8 +645,131 @@ export function HomeShowcase() {
             </InteractiveCardShell>
           </div>
 
+          {/* NEW: DIRECT ARCHITECTURE & PLANNING BOARD PREVIEW (Riset, Sitemap, User Flow, Tokens, Low-Fi) */}
+          <FadeInSection delay={0.08} className="mt-12">
+            <div
+              id="architecture-preview"
+              className="scroll-mt-24 rounded-3xl border border-stone-200 bg-[#FAF9F6] p-5 sm:p-8"
+            >
+              <div className="flex flex-col gap-4 border-b border-stone-200 pb-5 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-orange-700">
+                    <Palette className="h-3.5 w-3.5" />
+                    <span>Pratinjau Perencanaan Langsung · Klik untuk Zoom Resolusi Penuh</span>
+                  </div>
+                  <h3 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
+                    Tampilan Riset, Sitemap, User Flow, Design Tokens &amp; Low-Fi
+                  </h3>
+                </div>
+                <div className="inline-flex rounded-xl border border-stone-200 bg-white p-1">
+                  <button
+                    type="button"
+                    onClick={() => setArchProject("muatin")}
+                    className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
+                      archProject === "muatin"
+                        ? "bg-orange-700 text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Muatin (Industri)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setArchProject("mipa")}
+                    className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
+                      archProject === "mipa"
+                        ? "bg-[#0B6E4F] text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    MIPA Connect (Pendidikan)
+                  </button>
+                </div>
+              </div>
+
+              {/* Tab Selectors for Architecture Artifacts */}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {(["riset", "flow", "tokens", "lowfi"] as ArchTab[]).map((t) => {
+                  const info = ARCH_PREVIEW_ITEMS[archProject][t];
+                  const active = archTab === t;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setArchTab(t)}
+                      className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition-all ${
+                        active
+                          ? archProject === "muatin"
+                            ? "bg-orange-700 text-white shadow-xs"
+                            : "bg-[#0B6E4F] text-white shadow-xs"
+                          : "border border-stone-200 bg-white text-slate-700 hover:bg-stone-50"
+                      }`}
+                    >
+                      {info.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Large Readable Preview Stage */}
+              <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
+                  <div>
+                    <span
+                      className={`font-mono text-[11px] font-bold ${
+                        archProject === "muatin" ? "text-orange-700" : "text-emerald-800"
+                      }`}
+                    >
+                      {activeArchCard.specTag}
+                    </span>
+                    <h4 className="mt-0.5 text-base font-bold text-slate-900">{activeArchCard.title}</h4>
+                    <p className="mt-0.5 text-xs text-slate-600">{activeArchCard.subtitle}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const allTabItems = (["riset", "flow", "tokens", "lowfi"] as ArchTab[]).map((k) => ({
+                        image: ARCH_PREVIEW_ITEMS[archProject][k].image,
+                        title: ARCH_PREVIEW_ITEMS[archProject][k].title,
+                        subtitle: ARCH_PREVIEW_ITEMS[archProject][k].subtitle,
+                        specTag: ARCH_PREVIEW_ITEMS[archProject][k].specTag,
+                      }));
+                      const idx = (["riset", "flow", "tokens", "lowfi"] as ArchTab[]).indexOf(archTab);
+                      openHomeLightbox(allTabItems, idx);
+                    }}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-stone-300 bg-[#FAF9F6] px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-stone-100"
+                  >
+                    <Expand className="h-3.5 w-3.5" />
+                    <span>Perbesar Resolusi Penuh</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const allTabItems = (["riset", "flow", "tokens", "lowfi"] as ArchTab[]).map((k) => ({
+                      image: ARCH_PREVIEW_ITEMS[archProject][k].image,
+                      title: ARCH_PREVIEW_ITEMS[archProject][k].title,
+                      subtitle: ARCH_PREVIEW_ITEMS[archProject][k].subtitle,
+                      specTag: ARCH_PREVIEW_ITEMS[archProject][k].specTag,
+                    }));
+                    const idx = (["riset", "flow", "tokens", "lowfi"] as ArchTab[]).indexOf(archTab);
+                    openHomeLightbox(allTabItems, idx);
+                  }}
+                  className="group relative block w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-orange-600"
+                >
+                  <img
+                    src={withBasePath(activeArchCard.image)}
+                    alt={activeArchCard.title}
+                    className="mx-auto max-h-[540px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                  />
+                </button>
+              </div>
+            </div>
+          </FadeInSection>
+
           {/* Interactive Micro-Preview Sandbox */}
-          <FadeInSection delay={0.1} className="mt-12">
+          <FadeInSection delay={0.12} className="mt-12">
             <div className="rounded-3xl border border-stone-200 bg-[#FAF9F6] p-5 sm:p-8">
               <div className="flex flex-col gap-4 border-b border-stone-200 pb-5 md:flex-row md:items-center md:justify-between">
                 <div>
@@ -597,14 +930,14 @@ export function HomeShowcase() {
             <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="font-mono text-xs font-semibold text-orange-700">
-                  02. About Team & UCD Framework
+                  02. About Team &amp; UCD Framework
                 </p>
                 <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                  Tim Riset & Struktur Penulisan Laporan
+                  Tim Riset &amp; Sistematika Laporan Perencanaan UCD
                 </h2>
               </div>
               <p className="max-w-md text-sm text-slate-600">
-                Keempat anggota Kelompok 4 terlibat aktif mulai dari wawancara langsung di lapangan hingga iterasi arsitektur Next.js & Figma.
+                Keempat anggota Kelompok 4 terlibat aktif mulai dari wawancara langsung di lapangan hingga perancangan Figma &amp; laporan terstruktur.
               </p>
             </div>
           </FadeInSection>
@@ -651,13 +984,13 @@ export function HomeShowcase() {
                       Sistematika Laporan Web Mengikuti Standar Dosen Pengampu
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Mengacu pada Struktur Laporan UCD (Bab 1 hingga Penutup) dengan Design System Primer/Sekunder & User Flow Look-Back
+                      Mengacu Struktur Laporan UCD Ibu Shofiyah (Bab 1–5 + Penutup, Pustaka APA 7, &amp; Lampiran A–D) dalam ruang lingkup Perencanaan
                     </p>
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-slate-700">
                   <Compass className="h-3.5 w-3.5 text-orange-700" />
-                  Light UI Compliance
+                  Planning &amp; Light UI Compliance
                 </span>
               </div>
 
@@ -686,13 +1019,13 @@ export function HomeShowcase() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <FadeInSection>
             <div className="rounded-3xl border border-stone-200 bg-[#FAF9F6] p-8 text-center shadow-xs sm:p-12">
-              <p className="font-mono text-xs font-semibold text-orange-700">03. Contact & Review</p>
+              <p className="font-mono text-xs font-semibold text-orange-700">03. Contact &amp; Review</p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Diskusi Riset & Evaluasi Prototipe Kelompok 4
+                Diskusi Riset &amp; Evaluasi Perencanaan Kelompok 4
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
                 Terbuka untuk masukan dari Ibu{" "}
-                <strong className="font-semibold text-slate-900">{COURSE_META.lecturer}</strong>, dosen penguji, maupun rekan mahasiswa terkait laporan{" "}
+                <strong className="font-semibold text-slate-900">{COURSE_META.lecturer}</strong>, dosen penguji, maupun rekan mahasiswa terkait perencanaan{" "}
                 <strong>Muatin</strong> dan <strong>MIPA Connect</strong>.
               </p>
 

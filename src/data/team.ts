@@ -13,9 +13,10 @@ export interface TeamMember {
 export const COURSE_META = {
   groupName: "Kelompok 4",
   studioBrand: "DesignVerse-4",
-  course: "Desain UI/UX · Pendidikan Teknik Informatika",
+  course: "Desain UI/UX · S1 Pendidikan Teknik Informatika",
   university: "Universitas Negeri Malang",
-  lecturer: "Shofiyah Al Idrus, M.Kom.",
+  lecturer: "Shofiyah Al Idrus, S.Pd., M.Pd.",
+  planningScopeBadge: "Ruang Lingkup: Perencanaan UCD & Prototipe Hi-Fi Siap Uji",
   email: "kelompok4.uiux@um.ac.id",
   repoUrl: "https://github.com/RayhanNajib/designverse-4",
   figmaMuatinUrl:
@@ -38,9 +39,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     nim: "NIM. 240533600012",
     name: "MUHAMMAD RAYHAN NAJIB",
     shortName: "Rayhan Najib",
-    role: "Lead Frontend & Algoritma",
+    role: "Lead Frontend & Architecture",
     focus:
-      "Arsitektur Next.js, wawancara responden Fisika FMIPA (Rauli), penyusunan user flow dual-loop, dan pengkodean simulasi interaktif.",
+      "Arsitektur Next.js, wawancara responden Fisika FMIPA (Rauli), penyusunan user flow look-back, dan prototipe interaktif dual-platform.",
     portrait: "/images/portrait-najib.jpg",
     accentBg: "#FFF7ED",
   },
@@ -51,7 +52,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     shortName: "Lisa Rukmana",
     role: "Lead UX Researcher",
     focus:
-      "Wawancara responden logistik & FMIPA (Arkan), sintesis Affinity Diagram, penyusunan Point of View (POV), dan rumusan How Might We.",
+      "Wawancara responden logistik & FMIPA (Arkan), sintesis Affinity Diagram, penyusunan Point of View (POV), How Might We, & Research Question.",
     portrait: "/images/portrait-lisa.jpg",
     accentBg: "#F0FDFA",
   },
@@ -62,7 +63,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     shortName: "Hafidz Qandis",
     role: "Interaction & System Architect",
     focus:
-      "Perancangan sitemap hierarkis, struktur state error & cache pemesanan pickup, serta alur pelacakan disposisi surat dan ruang laboratorium.",
+      "Perancangan sitemap hierarkis, arsitektur state error & cache Multi-Order, serta alur pelacakan disposisi surat dan ruang laboratorium.",
     portrait: "/images/portrait-hafidz.jpg",
     accentBg: "#EFF6FF",
   },
@@ -71,9 +72,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     nim: "NIM. 240533603388",
     name: "MUHAMMAD ALI FAHMI",
     shortName: "Ali Fahmi",
-    role: "UI Designer & Usability Tester",
+    role: "UI Designer & Design System",
     focus:
-      "Penyusunan Design System (Primer vs Sekunder), wireframe iPhone 14 dengan safe-area notch 48px, serta audit iterasi Before-After.",
+      "Penyusunan Design Tokens Primer/Sekunder/Semantik, audit kontras WCAG 2.1/2.2, wireframe safe-area iPhone 14 (48pt), serta rencana uji usability.",
     portrait: "/images/portrait-fahmi.jpg",
     accentBg: "#FEF3C7",
   },
@@ -81,15 +82,15 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export const PORTFOLIO_INSPIRATIONS = [
   {
-    name: "Victor Eke",
-    pattern: "Bento grid terstruktur, tipografi editorial kontras tinggi, hierarki proyek rapi",
+    name: "Standar Laporan Bu Shofi",
+    pattern: "Sistematika Bab 1–5 + Penutup, Design System Primer/Sekunder, & User Flow Look-Back",
   },
   {
-    name: "Usman Sabuwala",
-    pattern: "Koreografi scroll Framer Motion responsif & kartu interaktif modern",
+    name: "Benchmark ICE9 UM",
+    pattern: "Kejujuran batas data & rencana uji, keterlacakan riset-fitur, token eksplisit, & lampiran siap pakai",
   },
   {
-    name: "Braydon Coyer",
-    pattern: "Garis grid arsitektural halus, narasi studi kasus berbab, profil human-centric",
+    name: "Enterprise UX Skills",
+    pattern: "figma-design-skill & ui-ux-pro-max: kontrak Flow Button -> End Goal & audit kontras WCAG",
   },
 ];

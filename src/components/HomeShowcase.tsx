@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  CheckCircle2,
   ClipboardCheck,
   Compass,
   Expand,
@@ -19,7 +18,6 @@ import {
   Mail,
   Monitor,
   Palette,
-  Smartphone,
   Sparkles,
   Truck,
 } from "lucide-react";
@@ -29,7 +27,7 @@ import { MIPA_CONNECT_REPORT } from "@/data/mipaConnect";
 import { withBasePath } from "@/lib/paths";
 import { FadeInSection, InteractiveCardShell } from "./MotionPrimitives";
 import { MipaConnectLogo, MuatinLogo } from "./Logos";
-import { MacBookMockup } from "./DeviceMockups";
+import { DesignSystemWorkbench, GoldenProjectStage } from "./ShowcasePreviews";
 import { ImageLightbox, type LightboxImageItem } from "./ImageLightbox";
 
 const REPORT_CHAPTERS = [
@@ -233,8 +231,6 @@ function ArchImageStage({
 
 export function HomeShowcase() {
   const [activeMemberIdx, setActiveMemberIdx] = useState(0);
-  const [previewProject, setPreviewProject] = useState<"muatin" | "mipa">("muatin");
-  const [previewStageIdx, setPreviewStageIdx] = useState(0);
   const [archProject, setArchProject] = useState<"both" | "muatin" | "mipa">("both");
   const [archTab, setArchTab] = useState<ArchTab>("flow");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
@@ -254,11 +250,6 @@ export function HomeShowcase() {
   const shouldReduceMotion = useReducedMotion();
 
   const activeMember = TEAM_MEMBERS[activeMemberIdx];
-  const currentDemoStages =
-    previewProject === "muatin"
-      ? MUATIN_REPORT.bab4Solution.interactiveStages
-      : MIPA_CONNECT_REPORT.bab4Solution.interactiveStages;
-  const currentStage = currentDemoStages[previewStageIdx] ?? currentDemoStages[0];
 
   const activeTabIdx = ARCH_TAB_LABELS.findIndex((x) => x.id === archTab);
 
@@ -268,6 +259,12 @@ export function HomeShowcase() {
   };
 
   const muatinCardPreviews: LightboxImageItem[] = [
+    {
+      image: "/images/muatin/00_showcase_cover.jpg",
+      title: "Muatin · Cover Overview Resmi (Web + iPhone 14 Escrow)",
+      subtitle: "Identitas Terakota Freight (#B14612) dengan Multi-Order Tab, Isolasi Pungli Rp0, & Rincian Terkunci Rp123.000.",
+      specTag: "Showcase Cover",
+    },
     {
       image: "/images/muatin/09_d00_hero_web.png",
       title: "Muatin · Portal Website Full HD (1920×1080)",
@@ -289,6 +286,12 @@ export function HomeShowcase() {
   ];
 
   const mipaCardPreviews: LightboxImageItem[] = [
+    {
+      image: "/images/mipa/00_showcase_cover.jpg",
+      title: "MIPA Connect · Cover Overview Resmi (Web + Mobile Bento FMIPA UM)",
+      subtitle: "Ekosistem Sains & Layanan Satu Pintu FMIPA UM: Auto-Sync Wadek, Resi #084, 4 Look-Back, & SLA < 2 Jam.",
+      specTag: "Showcase Cover",
+    },
     {
       image: "/images/mipa/09_d00_hero_web.png",
       title: "MIPA Connect · Website Gateway Full HD (1920×1080)",
@@ -318,10 +321,10 @@ export function HomeShowcase() {
         onNavigate={(next) => setLightboxIdx(next)}
       />
 
-      {/* HERO SECTION */}
+      {/* HERO SECTION (Golden Ratio φ = 1.618 : 1 Asymmetric Grid) */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.618fr_1fr] lg:gap-12">
+          <div className="min-w-0">
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -418,7 +421,7 @@ export function HomeShowcase() {
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.14 }}
-            className="lg:col-span-5"
+            className="min-w-0"
           >
             <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white p-5 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.12)] sm:p-6">
               <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-4">
@@ -528,271 +531,185 @@ export function HomeShowcase() {
             </div>
           </FadeInSection>
 
-          {/* Two Main Project Cards with Enlarged Clickable Previews */}
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            {/* PROJECT 1: MUATIN (INDUSTRI) */}
-            <InteractiveCardShell className="flex min-w-0 flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-5 shadow-xs transition-colors hover:border-orange-300 sm:p-8">
+          {/* Two Alternating Golden Ratio (1.618fr : 1fr) Showcase Bands */}
+          <div className="mt-10 space-y-8">
+            {/* PROJECT 1: MUATIN (INDUSTRI) — 61.8% Visual Stage Left · 38.2% Narrative Spec Right */}
+            <InteractiveCardShell className="grid min-w-0 items-center gap-6 rounded-3xl border border-stone-200 bg-[#FAF9F6] p-5 shadow-xs transition-colors hover:border-orange-300 sm:p-7 lg:grid-cols-[1.618fr_1fr] lg:gap-8">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <MuatinLogo />
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-800">
-                    <Truck className="h-3.5 w-3.5" />
-                    Tema Industri
-                  </span>
-                </div>
-
-                <p className="mt-5 text-sm leading-relaxed text-slate-600">
-                  {MUATIN_REPORT.heroSummary}
-                </p>
-
-                {/* Full MacBook Pro 16:9 Preview + Quick Mobile & Flowchart Switchers */}
-                <div className="mt-5 rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-4">
-                  <MacBookMockup
-                    src="/images/muatin/09_d00_hero_web.png"
-                    alt="Portal Web Full HD Muatin dalam Mockup MacBook"
-                    chromeUrl="muatin.id/portal · Full HD 1920×1080"
-                    badgeText="MacBook · Desktop 1920×1080"
-                    onClick={() => openHomeLightbox(muatinCardPreviews, 0)}
-                    priority
-                  />
-
-                  <div className="mt-3.5 grid grid-cols-1 gap-2.5 border-t border-stone-100 pt-3 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => openHomeLightbox(muatinCardPreviews, 1)}
-                      className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-2 text-left transition-colors hover:border-orange-300 hover:bg-orange-50/40"
-                    >
-                      <img
-                        src={withBasePath("/images/muatin/09_m02_pilih_armada.png")}
-                        alt="Mobile Muatin iPhone 14"
-                        className="h-11 w-6 shrink-0 rounded border border-stone-300 bg-white object-cover object-top"
-                      />
-                      <div className="min-w-0">
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-700">
-                          <Smartphone className="h-3 w-3" /> Mobile 390px
-                        </span>
-                        <p className="truncate text-[11px] font-semibold text-slate-800">
-                          iPhone 14 · 3 Dek
-                        </p>
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => openHomeLightbox(muatinCardPreviews, 2)}
-                      className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-2 text-left transition-colors hover:border-orange-300 hover:bg-orange-50/40"
-                    >
-                      <img
-                        src={withBasePath("/images/muatin/02_sitemap_userflow.png")}
-                        alt="Sitemap & User Flow Muatin"
-                        className="h-11 w-14 shrink-0 rounded border border-stone-300 bg-white object-cover"
-                      />
-                      <div className="min-w-0">
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-700">
-                          <GitBranch className="h-3 w-3" /> Flowchart
-                        </span>
-                        <p className="truncate text-[11px] font-semibold text-slate-800">
-                          Sitemap &amp; Look-Back
-                        </p>
-                      </div>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
-                  <div className="rounded-xl border border-stone-200 bg-white p-3">
-                    <span className="font-mono text-[11px] font-semibold text-orange-700">
-                      Responden &amp; Mitra
-                    </span>
-                    <p className="mt-1 font-medium text-slate-800">
-                      Inggrid, Dani, Hafiz &amp; Pak Rendy (Malang)
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-stone-200 bg-white p-3">
-                    <span className="font-mono text-[11px] font-semibold text-orange-700">
-                      Status Perencanaan
-                    </span>
-                    <p className="mt-1 font-medium text-slate-800">
-                      24 Token WCAG · 29 Mob + 8 Web (Belum Uji User)
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {["Logo M + Kotak Muatan", "24 Token WCAG AA", "Sitemap & Look-Back", "Test Plan Bab 5.2"].map(
-                    (tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-lg bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 ring-1 ring-stone-200"
-                      >
-                        {tag}
-                      </span>
-                    )
-                  )}
-                </div>
+                <GoldenProjectStage
+                  project="muatin"
+                  onOpenLightbox={(idx) => openHomeLightbox(muatinCardPreviews, idx)}
+                />
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-stone-200/80 pt-5">
-                <Link
-                  href="/projects/muatin"
-                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-orange-800 sm:flex-none"
-                >
-                  <FileText className="h-4 w-4" />
-                  <span>Buka Laporan Lengkap</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={COURSE_META.figmaMuatinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-orange-500 hover:text-orange-800"
-                >
-                  <span>Prototipe Mobile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={COURSE_META.figmaMuatinDesktopProtoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-orange-500 hover:text-orange-800"
-                >
-                  <Monitor className="h-3.5 w-3.5 text-orange-700" />
-                  <span>Play MacBook Proto</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+              <div className="flex min-w-0 flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <MuatinLogo />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-800">
+                      <Truck className="h-3.5 w-3.5" />
+                      Tema Industri
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                    {MUATIN_REPORT.heroSummary}
+                  </p>
+
+                  <div className="mt-4 space-y-2.5 text-xs">
+                    <div className="rounded-xl border border-stone-200 bg-white p-3">
+                      <span className="font-mono text-[10.5px] font-semibold text-orange-700">
+                        Responden &amp; Mitra
+                      </span>
+                      <p className="mt-0.5 font-medium text-slate-800">
+                        Inggrid, Dani, Hafiz &amp; Pak Rendy (Malang)
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-stone-200 bg-white p-3">
+                      <span className="font-mono text-[10.5px] font-semibold text-orange-700">
+                        Status Perencanaan
+                      </span>
+                      <p className="mt-0.5 font-medium text-slate-800">
+                        24 Token WCAG · 29 Mob + 8 Web (Belum Uji User)
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {["Logo M + Kotak", "24 Token WCAG", "Sitemap & Look-Back", "Test Plan Bab 5.2"].map(
+                      (tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-lg bg-white px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-700 ring-1 ring-stone-200"
+                        >
+                          {tag}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-col gap-2.5 border-t border-stone-200/80 pt-4">
+                  <Link
+                    href="/projects/muatin"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#B14612] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#8E350B]"
+                  >
+                    <FileText className="h-4 w-4 shrink-0" />
+                    <span>Buka Laporan Lengkap</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={COURSE_META.figmaMuatinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-orange-500 hover:text-orange-800"
+                    >
+                      <span className="truncate">Proto Mobile</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                    <a
+                      href={COURSE_META.figmaMuatinDesktopProtoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-orange-500 hover:text-orange-800"
+                    >
+                      <Monitor className="h-3.5 w-3.5 shrink-0 text-orange-700" />
+                      <span className="truncate">MacBook Proto</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  </div>
+                </div>
               </div>
             </InteractiveCardShell>
 
-            {/* PROJECT 2: MIPA CONNECT (PENDIDIKAN) */}
-            <InteractiveCardShell className="flex min-w-0 flex-col justify-between rounded-3xl border border-stone-200 bg-[#FAF9F6] p-5 shadow-xs transition-colors hover:border-emerald-300 sm:p-8">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <MipaConnectLogo />
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">
-                    <GraduationCap className="h-3.5 w-3.5" />
-                    Tema Pendidikan
-                  </span>
-                </div>
-
-                <p className="mt-5 text-sm leading-relaxed text-slate-600">
-                  {MIPA_CONNECT_REPORT.heroSummary}
-                </p>
-
-                {/* Full MacBook Pro 16:9 Preview + Quick Mobile & Flowchart Switchers */}
-                <div className="mt-5 rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-4">
-                  <MacBookMockup
-                    src="/images/mipa/09_d00_hero_web.png"
-                    alt="Portal Web Full HD MIPA Connect dalam Mockup MacBook"
-                    chromeUrl="mipaconnect.fmipa.um.ac.id · Full HD 1920×1080"
-                    badgeText="MacBook · Desktop 1920×1080"
-                    onClick={() => openHomeLightbox(mipaCardPreviews, 0)}
-                    priority
-                  />
-
-                  <div className="mt-3.5 grid grid-cols-1 gap-2.5 border-t border-stone-100 pt-3 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => openHomeLightbox(mipaCardPreviews, 1)}
-                      className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-2 text-left transition-colors hover:border-emerald-400 hover:bg-emerald-50/40"
-                    >
-                      <img
-                        src={withBasePath("/images/mipa/09_m01_bento_home.png")}
-                        alt="Mobile MIPA Connect iPhone 14"
-                        className="h-11 w-6 shrink-0 rounded border border-stone-300 bg-white object-cover object-top"
-                      />
-                      <div className="min-w-0">
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-emerald-800">
-                          <Smartphone className="h-3 w-3" /> Mobile 390px
-                        </span>
-                        <p className="truncate text-[11px] font-semibold text-slate-800">
-                          iPhone 14 · Bento H-1
-                        </p>
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => openHomeLightbox(mipaCardPreviews, 2)}
-                      className="flex items-center gap-2.5 rounded-xl border border-stone-200 bg-[#FAF9F6] p-2 text-left transition-colors hover:border-emerald-400 hover:bg-emerald-50/40"
-                    >
-                      <img
-                        src={withBasePath("/images/mipa/02_sitemap_userflow.png")}
-                        alt="Sitemap & User Flow MIPA Connect"
-                        className="h-11 w-14 shrink-0 rounded border border-stone-300 bg-white object-cover"
-                      />
-                      <div className="min-w-0">
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-emerald-800">
-                          <GitBranch className="h-3 w-3" /> Flowchart
-                        </span>
-                        <p className="truncate text-[11px] font-semibold text-slate-800">
-                          4 Jalur Look-Back
-                        </p>
-                      </div>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
-                  <div className="rounded-xl border border-stone-200 bg-white p-3">
-                    <span className="font-mono text-[11px] font-semibold text-emerald-800">
-                      Responden FMIPA
+            {/* PROJECT 2: MIPA CONNECT (PENDIDIKAN) — Inverted φ (38.2% Narrative Spec Left · 61.8% Visual Stage Right) */}
+            <InteractiveCardShell className="grid min-w-0 items-center gap-6 rounded-3xl border border-stone-200 bg-[#F7FBF9] p-5 shadow-xs transition-colors hover:border-emerald-300 sm:p-7 lg:grid-cols-[1fr_1.618fr] lg:gap-8">
+              <div className="order-2 flex min-w-0 flex-col justify-between lg:order-1">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <MipaConnectLogo />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">
+                      <GraduationCap className="h-3.5 w-3.5" />
+                      Tema Pendidikan
                     </span>
-                    <p className="mt-1 font-medium text-slate-800">
-                      Rauli, Arkan, 3 Mhs Math, Dr. Cahyo &amp; Ibu Ratih
-                    </p>
                   </div>
-                  <div className="rounded-xl border border-stone-200 bg-white p-3">
-                    <span className="font-mono text-[11px] font-semibold text-emerald-800">
-                      Status Perencanaan
-                    </span>
-                    <p className="mt-1 font-medium text-slate-800">
-                      30 Token WCAG · 29 Mob + 8 Web (Belum Uji User)
-                    </p>
-                  </div>
-                </div>
 
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {["Hexa-Prism Logo", "30 Token WCAG 2.1", "Sitemap & LB-1..LB-4", "Test Plan Bab 5.2"].map(
-                    (tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-lg bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 ring-1 ring-stone-200"
-                      >
-                        {tag}
+                  <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                    {MIPA_CONNECT_REPORT.heroSummary}
+                  </p>
+
+                  <div className="mt-4 space-y-2.5 text-xs">
+                    <div className="rounded-xl border border-stone-200 bg-white p-3">
+                      <span className="font-mono text-[10.5px] font-semibold text-emerald-800">
+                        Responden FMIPA
                       </span>
-                    )
-                  )}
+                      <p className="mt-0.5 font-medium text-slate-800">
+                        Rauli, Arkan, 3 Mhs Math, Dr. Cahyo &amp; Ibu Ratih
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-stone-200 bg-white p-3">
+                      <span className="font-mono text-[10.5px] font-semibold text-emerald-800">
+                        Status Perencanaan
+                      </span>
+                      <p className="mt-0.5 font-medium text-slate-800">
+                        30 Token WCAG · 29 Mob + 8 Web (Belum Uji User)
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {["Hexa-Prism v2", "30 Token WCAG", "4 Jalur Look-Back", "Test Plan Bab 5.2"].map(
+                      (tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-lg bg-white px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-700 ring-1 ring-stone-200"
+                        >
+                          {tag}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-col gap-2.5 border-t border-stone-200/80 pt-4">
+                  <Link
+                    href="/projects/mipa-connect"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#062E22] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#0B4A37]"
+                  >
+                    <FileText className="h-4 w-4 shrink-0" />
+                    <span>Buka Laporan Lengkap</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={COURSE_META.figmaMipaMobileProtoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:text-emerald-900"
+                    >
+                      <span className="truncate">Proto Mobile</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                    <a
+                      href={COURSE_META.figmaMipaDesktopProtoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:text-emerald-900"
+                    >
+                      <Monitor className="h-3.5 w-3.5 shrink-0 text-emerald-800" />
+                      <span className="truncate">MacBook Proto</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-stone-200/80 pt-5">
-                <Link
-                  href="/projects/mipa-connect"
-                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#062E22] sm:flex-none"
-                >
-                  <FileText className="h-4 w-4" />
-                  <span>Buka Laporan Lengkap</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={COURSE_META.figmaMipaMobileProtoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:text-emerald-900"
-                >
-                  <span>Prototipe Mobile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={COURSE_META.figmaMipaDesktopProtoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-emerald-600 hover:text-emerald-900"
-                >
-                  <Monitor className="h-3.5 w-3.5 text-emerald-800" />
-                  <span>Play MacBook Proto</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+              <div className="order-1 min-w-0 lg:order-2">
+                <GoldenProjectStage
+                  project="mipa"
+                  onOpenLightbox={(idx) => openHomeLightbox(mipaCardPreviews, idx)}
+                />
               </div>
             </InteractiveCardShell>
           </div>
@@ -933,157 +850,9 @@ export function HomeShowcase() {
             </div>
           </FadeInSection>
 
-          {/* Interactive Micro-Preview Sandbox */}
+          {/* Interactive Engineering Workbench (Golden Ratio 1fr : 1.618fr Live Rule & Figma Inspector) */}
           <FadeInSection delay={0.12} className="mt-12">
-            <div className="rounded-3xl border border-stone-200 bg-[#FAF9F6] p-5 sm:p-8">
-              <div className="flex flex-col gap-4 border-b border-stone-200 pb-5 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <span className="font-mono text-xs font-semibold text-slate-500">
-                    Pratinjau Alur Interaktif
-                  </span>
-                  <h3 className="mt-1 text-xl font-bold text-slate-900">
-                    Simulasi 4 Tahap Solusi Kedua Proyek
-                  </h3>
-                </div>
-                <div className="inline-flex rounded-xl border border-stone-200 bg-white p-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPreviewProject("muatin");
-                      setPreviewStageIdx(0);
-                    }}
-                    className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
-                      previewProject === "muatin"
-                        ? "bg-orange-700 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    Muatin (Industri)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPreviewProject("mipa");
-                      setPreviewStageIdx(0);
-                    }}
-                    className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
-                      previewProject === "mipa"
-                        ? "bg-teal-700 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
-                  >
-                    MIPA Connect (Pendidikan)
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-6 grid gap-6 lg:grid-cols-12">
-                <div className="flex flex-col gap-2 lg:col-span-5">
-                  {currentDemoStages.map((stage, idx) => {
-                    const active = idx === previewStageIdx;
-                    return (
-                      <button
-                        key={stage.id}
-                        type="button"
-                        onClick={() => setPreviewStageIdx(idx)}
-                        className={`flex items-start justify-between rounded-2xl border p-4 text-left transition-all ${
-                          active
-                            ? previewProject === "muatin"
-                              ? "border-orange-400 bg-white shadow-xs"
-                              : "border-teal-400 bg-white shadow-xs"
-                            : "border-stone-200 bg-white/60 hover:bg-white"
-                        }`}
-                      >
-                        <div>
-                          <span
-                            className={`font-mono text-[11px] font-semibold ${
-                              previewProject === "muatin" ? "text-orange-700" : "text-teal-700"
-                            }`}
-                          >
-                            {stage.stageLabel}
-                          </span>
-                          <p className="mt-0.5 text-sm font-bold text-slate-900">{stage.title}</p>
-                        </div>
-                        <CheckCircle2
-                          className={`mt-1 h-4 w-4 shrink-0 ${
-                            active
-                              ? previewProject === "muatin"
-                                ? "text-orange-600"
-                                : "text-teal-600"
-                              : "text-stone-300"
-                          }`}
-                        />
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="lg:col-span-7">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${previewProject}-${currentStage.id}`}
-                      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                      transition={{ duration: 0.2 }}
-                      className="flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 sm:p-6"
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono text-xs font-semibold text-slate-500">
-                            {currentStage.stageLabel}
-                          </span>
-                          <span
-                            className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                              previewProject === "muatin"
-                                ? "bg-orange-50 text-orange-800"
-                                : "bg-teal-50 text-teal-800"
-                            }`}
-                          >
-                            {currentStage.highlightBadge}
-                          </span>
-                        </div>
-                        <h4 className="mt-2 text-lg font-bold text-slate-900">
-                          {currentStage.title}
-                        </h4>
-                        <p className="mt-1.5 text-sm text-slate-600">{currentStage.subtitle}</p>
-
-                        <div className="mt-5 space-y-2.5">
-                          {currentStage.fields.map((field) => (
-                            <div
-                              key={field.label}
-                              className="rounded-xl border border-stone-200/80 bg-[#FAF9F6] px-4 py-3"
-                            >
-                              <p className="font-mono text-[11px] font-medium text-slate-500">
-                                {field.label}
-                              </p>
-                              <p className="mt-0.5 text-sm font-semibold text-slate-900">
-                                {field.value}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
-                        <p className="text-xs text-slate-500">{currentStage.feedbackToast}</p>
-                        <Link
-                          href={previewProject === "muatin" ? "/projects/muatin" : "/projects/mipa-connect"}
-                          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-colors ${
-                            previewProject === "muatin"
-                              ? "bg-orange-700 hover:bg-orange-800"
-                              : "bg-teal-700 hover:bg-teal-800"
-                          }`}
-                        >
-                          <span>Lihat Lengkap di Laporan</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
-            </div>
+            <DesignSystemWorkbench onOpenZoom={(item) => openHomeLightbox([item], 0)} />
           </FadeInSection>
         </div>
       </section>

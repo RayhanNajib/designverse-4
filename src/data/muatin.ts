@@ -467,43 +467,73 @@ export const MUATIN_REPORT: CaseStudyReport = {
       {
         respondent: "Inggrid Donatan Putong",
         background: "Mahasiswa Psikologi S1 UM · Penyewa Pickup Kegiatan Kampus",
-        interviewer: "Tim Riset Kelompok 4 (Responden 1)",
-        methodAndDuration: "Wawancara tatap muka semi-terstruktur · Konteks sewa barang acara kampus",
-        photoStatusNote: "Dokumentasi foto bersama narasumber belum dilampirkan (menyusul sebelum evaluasi final).",
+        interviewer: "Tim Riset Kelompok 4 (Responden 1 · Responden 1.mp3)",
+        methodAndDuration: "Wawancara tatap muka semi-terstruktur (6 menit 11 detik) + Foto Gazebo",
+        photoFull: "/images/evidence/full/muatin-inggrid-full.jpg",
+        photoFullCaption:
+          "Foto Full Bukti (`Foto Bukti Mhs Psikolog Inggrid.jpeg`): Wawancara di gazebo kampus bersama Hafidz Qandis & tim Kelompok 4.",
+        photoStatusNote:
+          "Status Bukti: Foto full wawancara di gazebo terlampir. Catatan integritas: berkas crop wajah `Inggrid Donatan Putong.jpeg` pada folder mentah ternyata foto anggota tim (Hafidz) sehingga dikecualikan agar tidak keliru label.",
         verbatimQuote:
-          "Menyewa pickup lewat nomor WA kenalan/rektorat menuntut negosiasi harga manual di awal agar tidak cekcok di lokasi muat; butuh sistem bermitra yang rapi dan transparan.",
+          "Menyewa pickup lewat nomor WA kenalan/rektorat... sepakat harga lewat chat dulu biar pas hari-H nggak cekcok karena waktunya mepet, dan butuh mitra yang terpercaya.",
         keyFindings: [
-          "Menyewa mobil pickup untuk mengangkut peralatan kegiatan seperti drum, meja, dan dekorasi panggung.",
-          "Selama ini memesan sopir melalui nomor WhatsApp kenalan/rektorat tanpa jaminan sistem pelacakan.",
-          "Menyepakati harga di awal chat untuk mencegah cekcok di lokasi muat; berharap adanya layanan pickup bermitra yang lebih terkelola.",
+          "Menyewa mobil pickup eksternal UM untuk mengangkut perlengkapan berat acara seperti set drum, meja, dan dekorasi panggung.",
+          "Pemesanan masih dilakukan manual lewat nomor WhatsApp kenalan atau rekomendasi rektorat karena belum ada aplikasi khusus yang terasa aman.",
+          "Harus mengunci kesepakatan harga sejak chat awal sebelum keberangkatan untuk menghindari konflik saat hari pelaksanaan yang serba terburu-buru.",
+        ],
+      },
+      {
+        respondent: "Muhammad Dani Firmansyah",
+        background: "Mahasiswa S1 Teknik Elektro UM · Angkatan 2025 (Kegiatan Pengabdian)",
+        interviewer: "Muhammad Ali Fahmi, Najib, & Hafidz (Responden 2.mp3)",
+        methodAndDuration: "Wawancara tatap muka semi-terstruktur (5 menit 43 detik) + Dokumentasi Tim",
+        photoFull: "/images/evidence/full/muatin-tim-lain-full.jpg",
+        photoFullCaption:
+          "Foto Full Dokumentasi Lapangan Kelompok 4 (`Foto Mhs Bukti Lain Muatin.jpeg`): Dokumentasi wawancara mahasiswa Muatin di gazebo.",
+        photoStatusNote:
+          "Status Bukti: Dokumentasi penuh tim wawancara lapangan terlampir alongside rekaman audio verbatim `Responden 2.mp3`.",
+        verbatimQuote:
+          "Nominalnya langsung dikasih tahu, tapi kita nggak dikasih tahu pickup-nya ukuran berapa—cuma dibilang 2 dek, 3 dek. Harusnya berangkat jam 8 malah jam 08.20, dan sopir matok tambahan +Rp20 ribu di luar aplikasi.",
+        keyFindings: [
+          "Menyewa Lalamove untuk mengangkut perlengkapan kegiatan pengabdian, namun gagal menaksir ukuran bak karena hanya tertulis 'Pickup 2 Dek / 3 Dek' tanpa foto dan dimensi.",
+          "Kendaraan yang tiba kekecilan sehingga barang terlalu penuh, memicu peningkatan jenis armada mendadak beserta tambahan biaya di tempat.",
+          "Driver meminta +Rp20.000 tunai di luar harga aplikasi saat berangkat (padahal saat pulang dengan muatan sama tidak ditarik tambahan) dan tiba terlambat ±20 menit dari jadwal.",
         ],
       },
       {
         respondent: "Hafiz",
         background: "Mahasiswa S1 PTI UM '24 · Panitia Proker di Camping Ground",
-        interviewer: "Tim Riset Kelompok 4 (Responden 3)",
-        methodAndDuration: "Wawancara semi-terstruktur · Pengalaman nyata sewa 2 pickup sekaligus pukul 17.30 WIB",
-        photoStatusNote: "Dokumentasi foto bersama narasumber belum dilampirkan (menyusul sebelum evaluasi final).",
+        interviewer: "Ali Fahmi, Rayhan Najib, & Tim (Responden 3.mp3)",
+        methodAndDuration: "Wawancara semi-terstruktur (8 menit 20 detik) · Skenario riil pesan 2 pickup pukul 17.30 WIB",
+        photoFull: "/images/evidence/full/muatin-hafiz-full.jpg",
+        photoFullCaption:
+          "Foto Full Bukti (`Foto Bukti Mhs Hafiz.jpeg`): Dokumentasi wawancara lapangan anggota Kelompok 4 (Fahmi, Hafidz, Najib).",
+        photoStatusNote:
+          "Status Bukti: Foto penuh kegiatan wawancara terlampir; data skenario 2 pickup & chat tercampur diverifikasi dari audio `Responden 3.mp3`.",
         verbatimQuote:
-          "Pickup kedua datang terlambat malam (19.30–20.00 WIB), bersikap emosi meminta tambahan charge di atas Rp20.000, dan notifikasi order kedua bercampur ke chat driver pertama.",
+          "Pickup kedua telat hampir setengah jam sampai magrib, sopirnya marah dan minta tambahan charge di atas Rp20.000, sementara order kedua justru masuk notif ke driver pertama.",
         keyFindings: [
-          "Memesan 2 unit pickup sekaligus sekitar pukul 17.30 WIB untuk membawa perlengkapan proker ke camping ground.",
-          "Pickup 1 berjalan sesuai tarif, namun pickup 2 terlambat malam dan menagih tambahan charge >Rp20.000 di tempat.",
-          "Notifikasi order 2 bercampur ke thread driver 1; membutuhkan batas rekomendasi tawar, foto asli kendaraan, dan panduan kapasitas muatan.",
+          "Memesan 2 unit pickup sekaligus pukul 17.00–18.00 WIB karena lokasi tujuan camping ground cukup sepi; sempat kesulitan mendapatkan driver (~5 menit menunggu).",
+          "Order kedua bercampur ke thread/driver pickup pertama ('Mas ini 2 kali ya?'), mengacaukan pelacakan dua kelompok pengangkut.",
+          "Menginginkan sistem batas harga rekomendasi wajar (gaya InDrive + koridor aman) serta foto kendaraan & muatan maksimal langsung saat memilih armada.",
         ],
       },
       {
         respondent: "Pak Rendy",
-        background: "Mitra Driver Pickup Lokal · Area Operasional Malang & Luar Kota",
-        interviewer: "Riset Primer Lapangan Sisi Mitra Driver",
-        methodAndDuration: "Wawancara lapangan pengemudi · Analisis ekonomi order dan sistem sanksi mitra",
-        photoStatusNote: "Dokumentasi foto bersama narasumber belum dilampirkan (menyusul sebelum evaluasi final).",
+        background: "Mitra Driver Pickup Lokal (Lalamove & Offline) · Area Malang Raya",
+        interviewer: "Riset Primer Lapangan Sisi Mitra (New Recording 5 & 6)",
+        methodAndDuration: "Wawancara lapangan pengemudi ±10 menit + sesi lanjutan 80 detik + Foto Profil",
+        photoPortrait: "/images/evidence/portrait/pak-rendy-portrait.jpg",
+        photoPortraitCaption:
+          "Preview / Profil Narasumber (`Pak Rendy.jpeg`): Foto potret resmi mitra pengemudi pickup di lokasi operasional.",
+        photoStatusNote:
+          "Status Bukti: Foto preview profil narasumber + rekaman wawancara `New Recording 5 & 6` terlampir (foto full kelompok menyusul jika diperlukan).",
         verbatimQuote:
-          "Potongan 22% per order dan ongkos BBM rute luar kota tidak transparan; saat akun dibekukan karena order fiktif, driver harus mengurus banding tatap muka jauh ke Surabaya.",
+          "Dari Malang ke Surabaya ongkosnya cuma Rp200 ribuan padahal setoran mobil saja Rp100–120 ribu dan kepotong komisi; kalau keputusan akun permanen harus ke kantor di Surabaya, di online nggak bisa.",
         keyFindings: [
-          "Menanggung potongan aplikasi 22% per order dengan kewajiban saldo top-up sebelum menarik pesanan.",
-          "Order luar kota (contoh Malang -> Surabaya Rp250rb) rawan rugi setelah dikurangi BBM Rp200rb dan setoran unit Rp100–120rb/hari.",
-          "Order pooling bermuatan penuh pindahan kos dan order fiktif menurunkan rating; banding pembekuan akun belum tersedia online di Malang.",
+          "Mengandalkan order online dan offline; mengeluhkan potongan aplikasi (komisi 12–22%) serta tarif antarkota Malang->Surabaya ±Rp200–250rb yang mepet setelah dipotong setoran mobil Rp100–120rb/hari dan BBM.",
+          "Kerap bermasalah saat order kos-kosan / pooling karena barang lebih banyak dari deskripsi tanpa terpal/helper yang jelas atau terkena order fiktif tanpa konfirmasi.",
+          "Sanksi/pelanggaran permanen mengharuskan driver datang langsung ke kantor operasional di Surabaya karena kanal banding online belum memadai.",
         ],
       },
     ],
@@ -587,7 +617,7 @@ export const MUATIN_REPORT: CaseStudyReport = {
       },
     ],
     dataLimitations: [
-      "Foto dokumentasi saat wawancara bersama Inggrid, Hafiz, dan Pak Rendy belum dilampirkan pada portal ini dan dijadwalkan untuk menyusul pada berkas lampiran final.",
+      "Sebagian besar dokumentasi foto & rekaman audio responden (Inggrid, Dani, Hafiz, Pak Rendy) sudah dilampirkan di Bab 3.1 dan dipilah menurut Foto Full vs Preview/Profil; hanya file crop `Inggrid Donatan Putong.jpeg` yang dikecualikan karena berisi wajah anggota tim.",
       "Evaluasi penggunaan terhadap responden akhir pasca-prototipe Hi-Fi belum dilaksanakan (ruang lingkup saat ini berfokus penuh pada fase perencanaan & kesiapan desain).",
       "Angka simulasi di prototipe (rute UM Gerbang 3 -> Batu 14,2 km, tarif Rp123.000, potongan 22% -Rp27.060, dan nomor banding #4471/#4486) merupakan skenario konsisten untuk menjaga keterlacakan antarmuka, bukan data transaksi produksi.",
     ],
@@ -1170,11 +1200,12 @@ export const MUATIN_REPORT: CaseStudyReport = {
       id: "lampiran-b",
       title: "Lampiran B — Log Data Wawancara & Status Dokumentasi Foto Narasumber",
       description: "Kejujuran rekam bukti penelitian primer Kelompok 4 hingga tahap perencanaan.",
-      headers: ["Narasumber / Sesi", "Status Data Tersimpan", "Status Dokumentasi Foto Bersama Narasumber"],
+      headers: ["Narasumber / Sesi", "Status Data & Audio", "Hasil Pilah Dokumentasi Foto (Full vs Preview)"],
       rows: [
-        ["Inggrid Donatan Putong (Psikologi S1)", "Catatan temuan primer terdokumentasi di Board Page 01 & Bab 3.1", "MENYUSUL — Foto bersama narasumber belum dilampirkan pada portofolio web."],
-        ["Hafiz (PTI '24 · Proker Camping Ground)", "Catatan skenario 2 pickup & tagihan +20rb terdokumentasi di Bab 3.1", "MENYUSUL — Foto bersama narasumber belum dilampirkan pada portofolio web."],
-        ["Pak Rendy (Mitra Pickup Malang)", "Data potongan 22%, ongkos Surabaya, & banding terdokumentasi di Bab 3.1", "MENYUSUL — Foto bersama narasumber belum dilampirkan pada portofolio web."],
+        ["Inggrid Donatan Putong (Psikologi S1)", "Rekaman `Responden 1.mp3` (6:11) & sintesis terdokumentasi di Bab 3.1", "FOTO FULL TERLAMPIR (`Foto Bukti Mhs Psikolog Inggrid.jpeg`). Crop terpisah dikecualikan karena berisi foto Hafidz."],
+        ["Muhammad Dani Firmansyah (Teknik Elektro '25)", "Rekaman `Responden 2.mp3` (5:43) — isu dimensi 2/3 Dek & +20rb di Bab 3.1", "FOTO FULL TERLAMPIR (`Foto Mhs Bukti Lain Muatin.jpeg`)."],
+        ["Hafiz (PTI '24 · Proker Camping Ground)", "Rekaman `Responden 3.mp3` (8:20) — skenario 2 pickup & notif tercampur", "FOTO FULL TERLAMPIR (`Foto Bukti Mhs Hafiz.jpeg`)."],
+        ["Pak Rendy (Mitra Pickup Malang)", "Rekaman `New Recording 5` (10:01) & `New Recording 6` (1:20)", "PREVIEW / PROFIL TERLAMPIR (`Pak Rendy.jpeg`); foto full kelompok belum diambil terpisah."],
       ],
     },
     {

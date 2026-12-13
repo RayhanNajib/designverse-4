@@ -204,7 +204,7 @@ export interface CaseStudyReport {
     coreFeatures: { code: string; name: string; desc: string }[];
     phaseJourney: { phase: string; status: "Selesai (Perencanaan & Desain)" | "Rencana Uji (Belum Dijalankan)"; output: string }[];
     tools: { name: string; purpose: string }[];
-    teamRoles: { member: string; responsibility: string }[];
+    teamRoles: { member: string; responsibility: string; memberId?: string }[];
   };
   bab2Background: {
     contextParagraph: string;
@@ -221,6 +221,10 @@ export interface CaseStudyReport {
       interviewer: string;
       methodAndDuration: string;
       photoStatusNote: string;
+      photoFull?: string;
+      photoFullCaption?: string;
+      photoPortrait?: string;
+      photoPortraitCaption?: string;
       verbatimQuote: string;
       keyFindings: string[];
     }[];

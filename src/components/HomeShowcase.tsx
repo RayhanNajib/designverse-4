@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -40,6 +40,13 @@ const REPORT_CHAPTERS = [
 
 type ArchTab = "riset" | "flow" | "tokens" | "lowfi";
 
+const ARCH_TAB_LABELS: { id: ArchTab; label: string }[] = [
+  { id: "riset", label: "01 · Riset & Keterlacakan" },
+  { id: "flow", label: "02 · Sitemap & User Flow" },
+  { id: "tokens", label: "03 · Design Tokens & WCAG" },
+  { id: "lowfi", label: "04 · Wireframe & Low-Fi" },
+];
+
 const ARCH_PREVIEW_ITEMS: Record<
   "muatin" | "mipa",
   Record<ArchTab, { label: string; title: string; subtitle: string; image: string; specTag: string }>
@@ -67,7 +74,7 @@ const ARCH_PREVIEW_ITEMS: Record<
       specTag: "Muatin · Page 03",
     },
     lowfi: {
-      label: "05 · Low-Fi Wireframe",
+      label: "04 · Wireframe & Low-Fi",
       title: "Muatin — Wireframe Grayscale iPhone 14 Beranotasi (704×844)",
       subtitle: "Kerangka skeleton rute, daftar muatan Kasur/Kardus/Kursi, & anotasi safe-area sebelum pewarnaan.",
       image: "/images/muatin/05_lowfi_mobile.png",
@@ -77,8 +84,8 @@ const ARCH_PREVIEW_ITEMS: Record<
   mipa: {
     riset: {
       label: "01 · Riset & Keterlacakan",
-      title: "MIPA Connect — Riset Rauli & Arkan + Matriks P1–P10 -> F0–F10",
-      subtitle: "Sintesis 9 kendala Fisika '25 & 5 kendala Biotek '24, traceability penuh, serta flag Persona Proto Tendik.",
+      title: "MIPA Connect — Riset Rauli, Arkan, Pak Cahyo & Bu Ratih + Matriks",
+      subtitle: "Sintesis lengkap mahasiswa & staf/kepala lab FMIPA UM, traceability P1–P10 -> F0–F10, & Persona.",
       image: "/images/mipa/01_riset_ucd.png",
       specTag: "MIPA Connect · Page 01",
     },
@@ -106,14 +113,130 @@ const ARCH_PREVIEW_ITEMS: Record<
   },
 };
 
+function ArchImageStage({
+  projectKey,
+  projectLabel,
+  item,
+  allProjectItems,
+  activeIdx,
+  accentBadgeClass,
+  accentTextClass,
+  onOpenLightbox,
+  onSelectTab,
+}: {
+  projectKey: "muatin" | "mipa";
+  projectLabel: string;
+  item: { label: string; title: string; subtitle: string; image: string; specTag: string };
+  allProjectItems: { tab: ArchTab; item: { label: string; title: string; subtitle: string; image: string; specTag: string } }[];
+  activeIdx: number;
+  accentBadgeClass: string;
+  accentTextClass: string;
+  onOpenLightbox: (startIdx: number) => void;
+  onSelectTab: (tab: ArchTab) => void;
+}) {
+  const [loadedSrc, setLoadedSrc] = useState<string>("");
+  const imgSrc = withBasePath(item.image);
+  const isLoaded = loadedSrc === imgSrc;
+
+  return (
+    <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-5">
+      <div>
+        <div className="flex flex-wrap items-start justify-between gap-2 pb-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold ${accentBadgeClass}`}>
+                {projectLabel}
+              </span>
+              <span className={`font-mono text-[11px] font-bold ${accentTextClass}`}>{item.specTag}</span>
+            </div>
+            <h4 className="mt-1.5 text-sm font-bold text-slate-900 sm:text-base">{item.title}</h4>
+            <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{item.subtitle}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpenLightbox(activeIdx)}
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl border border-stone-300 bg-[#FAF9F6] px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-stone-100"
+          >
+            <Expand className="h-3.5 w-3.5" />
+            <span>Zoom</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onOpenLightbox(activeIdx)}
+          className="group relative block w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-orange-600"
+        >
+          {!isLoaded && (
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-stone-100/75 backdrop-blur-[1px]">
+              <span className="rounded-lg bg-white/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-700 shadow-xs">
+                Memuat papan {item.specTag}...
+              </span>
+            </div>
+          )}
+          <img
+            key={`${projectKey}-${imgSrc}`}
+            src={imgSrc}
+            alt={item.title}
+            loading="eager"
+            onLoad={() => setLoadedSrc(imgSrc)}
+            className="mx-auto max-h-[460px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+          />
+        </button>
+      </div>
+
+      {/* Quick 4-board thumbnail switcher strip */}
+      <div className="mt-3 grid grid-cols-4 gap-2 border-t border-stone-100 pt-3">
+        {allProjectItems.map(({ tab, item: thumb }, i) => {
+          const active = i === activeIdx;
+          return (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => onSelectTab(tab)}
+              className={`group rounded-lg border p-1.5 text-left transition-all ${
+                active
+                  ? projectKey === "muatin"
+                    ? "border-orange-500 bg-orange-50/70"
+                    : "border-emerald-600 bg-emerald-50/70"
+                  : "border-stone-200 bg-[#FAF9F6] hover:border-stone-300"
+              }`}
+            >
+              <img
+                src={withBasePath(thumb.image)}
+                alt={thumb.label}
+                className="h-12 w-full rounded bg-white object-contain"
+              />
+              <span className="mt-1 block truncate font-mono text-[10px] font-semibold text-slate-700">
+                {thumb.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function HomeShowcase() {
   const [activeMemberIdx, setActiveMemberIdx] = useState(0);
   const [previewProject, setPreviewProject] = useState<"muatin" | "mipa">("muatin");
   const [previewStageIdx, setPreviewStageIdx] = useState(0);
-  const [archProject, setArchProject] = useState<"muatin" | "mipa">("muatin");
+  const [archProject, setArchProject] = useState<"both" | "muatin" | "mipa">("both");
   const [archTab, setArchTab] = useState<ArchTab>("flow");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [lightboxList, setLightboxList] = useState<LightboxImageItem[]>([]);
+
+  useEffect(() => {
+    const allPaths = [
+      ...Object.values(ARCH_PREVIEW_ITEMS.muatin).map((x) => x.image),
+      ...Object.values(ARCH_PREVIEW_ITEMS.mipa).map((x) => x.image),
+    ];
+    allPaths.forEach((p) => {
+      const pre = new window.Image();
+      pre.src = withBasePath(p);
+    });
+  }, []);
 
   const shouldReduceMotion = useReducedMotion();
 
@@ -124,7 +247,7 @@ export function HomeShowcase() {
       : MIPA_CONNECT_REPORT.bab4Solution.interactiveStages;
   const currentStage = currentDemoStages[previewStageIdx] ?? currentDemoStages[0];
 
-  const activeArchCard = ARCH_PREVIEW_ITEMS[archProject][archTab];
+  const activeTabIdx = ARCH_TAB_LABELS.findIndex((x) => x.id === archTab);
 
   const openHomeLightbox = (items: LightboxImageItem[], startIndex: number) => {
     setLightboxList(items);
@@ -462,7 +585,7 @@ export function HomeShowcase() {
                       Responden &amp; Mitra
                     </span>
                     <p className="mt-1 font-medium text-slate-800">
-                      Inggrid, Hafiz &amp; Pak Rendy (Malang)
+                      Inggrid, Dani, Hafiz &amp; Pak Rendy (Malang)
                     </p>
                   </div>
                   <div className="rounded-xl border border-stone-200 bg-white p-3">
@@ -587,7 +710,7 @@ export function HomeShowcase() {
                       Responden FMIPA
                     </span>
                     <p className="mt-1 font-medium text-slate-800">
-                      Rauli (Fisika &apos;25) &amp; Arkan (Biotek &apos;24)
+                      Rauli, Arkan, 3 Mhs Math, Dr. Cahyo &amp; Ibu Ratih
                     </p>
                   </div>
                   <div className="rounded-xl border border-stone-200 bg-white p-3">
@@ -661,11 +784,22 @@ export function HomeShowcase() {
                     Tampilan Riset, Sitemap, User Flow, Design Tokens &amp; Low-Fi
                   </h3>
                 </div>
-                <div className="inline-flex rounded-xl border border-stone-200 bg-white p-1">
+                <div className="inline-flex flex-wrap rounded-xl border border-stone-200 bg-white p-1">
+                  <button
+                    type="button"
+                    onClick={() => setArchProject("both")}
+                    className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
+                      archProject === "both"
+                        ? "bg-slate-900 text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Keduanya (Muatin &amp; MIPA)
+                  </button>
                   <button
                     type="button"
                     onClick={() => setArchProject("muatin")}
-                    className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
+                    className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
                       archProject === "muatin"
                         ? "bg-orange-700 text-white shadow-xs"
                         : "text-slate-600 hover:text-slate-900"
@@ -676,7 +810,7 @@ export function HomeShowcase() {
                   <button
                     type="button"
                     onClick={() => setArchProject("mipa")}
-                    className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
+                    className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
                       archProject === "mipa"
                         ? "bg-[#0B6E4F] text-white shadow-xs"
                         : "text-slate-600 hover:text-slate-900"
@@ -689,81 +823,83 @@ export function HomeShowcase() {
 
               {/* Tab Selectors for Architecture Artifacts */}
               <div className="mt-5 flex flex-wrap gap-2">
-                {(["riset", "flow", "tokens", "lowfi"] as ArchTab[]).map((t) => {
-                  const info = ARCH_PREVIEW_ITEMS[archProject][t];
-                  const active = archTab === t;
+                {ARCH_TAB_LABELS.map((tabObj) => {
+                  const active = archTab === tabObj.id;
                   return (
                     <button
-                      key={t}
+                      key={tabObj.id}
                       type="button"
-                      onClick={() => setArchTab(t)}
+                      onClick={() => setArchTab(tabObj.id)}
                       className={`rounded-xl px-4 py-2.5 text-xs font-semibold transition-all ${
                         active
                           ? archProject === "muatin"
                             ? "bg-orange-700 text-white shadow-xs"
-                            : "bg-[#0B6E4F] text-white shadow-xs"
+                            : archProject === "mipa"
+                              ? "bg-[#0B6E4F] text-white shadow-xs"
+                              : "bg-slate-900 text-white shadow-xs"
                           : "border border-stone-200 bg-white text-slate-700 hover:bg-stone-50"
                       }`}
                     >
-                      {info.label}
+                      {tabObj.label}
                     </button>
                   );
                 })}
               </div>
 
-              {/* Large Readable Preview Stage */}
-              <div className="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 sm:p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
-                  <div>
-                    <span
-                      className={`font-mono text-[11px] font-bold ${
-                        archProject === "muatin" ? "text-orange-700" : "text-emerald-800"
-                      }`}
-                    >
-                      {activeArchCard.specTag}
-                    </span>
-                    <h4 className="mt-0.5 text-base font-bold text-slate-900">{activeArchCard.title}</h4>
-                    <p className="mt-0.5 text-xs text-slate-600">{activeArchCard.subtitle}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const allTabItems = (["riset", "flow", "tokens", "lowfi"] as ArchTab[]).map((k) => ({
-                        image: ARCH_PREVIEW_ITEMS[archProject][k].image,
-                        title: ARCH_PREVIEW_ITEMS[archProject][k].title,
-                        subtitle: ARCH_PREVIEW_ITEMS[archProject][k].subtitle,
-                        specTag: ARCH_PREVIEW_ITEMS[archProject][k].specTag,
-                      }));
-                      const idx = (["riset", "flow", "tokens", "lowfi"] as ArchTab[]).indexOf(archTab);
-                      openHomeLightbox(allTabItems, idx);
-                    }}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-stone-300 bg-[#FAF9F6] px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-stone-100"
-                  >
-                    <Expand className="h-3.5 w-3.5" />
-                    <span>Perbesar Resolusi Penuh</span>
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const allTabItems = (["riset", "flow", "tokens", "lowfi"] as ArchTab[]).map((k) => ({
-                      image: ARCH_PREVIEW_ITEMS[archProject][k].image,
-                      title: ARCH_PREVIEW_ITEMS[archProject][k].title,
-                      subtitle: ARCH_PREVIEW_ITEMS[archProject][k].subtitle,
-                      specTag: ARCH_PREVIEW_ITEMS[archProject][k].specTag,
-                    }));
-                    const idx = (["riset", "flow", "tokens", "lowfi"] as ArchTab[]).indexOf(archTab);
-                    openHomeLightbox(allTabItems, idx);
-                  }}
-                  className="group relative block w-full overflow-hidden rounded-xl border border-stone-200 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-orange-600"
-                >
-                  <img
-                    src={withBasePath(activeArchCard.image)}
-                    alt={activeArchCard.title}
-                    className="mx-auto max-h-[540px] w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+              {/* Dual Side-by-Side or Focused Stage */}
+              <div className={`mt-5 grid gap-5 ${archProject === "both" ? "lg:grid-cols-2" : "grid-cols-1"}`}>
+                {(archProject === "both" || archProject === "muatin") && (
+                  <ArchImageStage
+                    projectKey="muatin"
+                    projectLabel="Muatin · Industri"
+                    item={ARCH_PREVIEW_ITEMS.muatin[archTab]}
+                    allProjectItems={ARCH_TAB_LABELS.map((t) => ({
+                      tab: t.id,
+                      item: ARCH_PREVIEW_ITEMS.muatin[t.id],
+                    }))}
+                    activeIdx={activeTabIdx}
+                    accentBadgeClass="border border-orange-200 bg-orange-50 text-orange-800"
+                    accentTextClass="text-orange-700"
+                    onOpenLightbox={(idx) =>
+                      openHomeLightbox(
+                        ARCH_TAB_LABELS.map((k) => ({
+                          image: ARCH_PREVIEW_ITEMS.muatin[k.id].image,
+                          title: ARCH_PREVIEW_ITEMS.muatin[k.id].title,
+                          subtitle: ARCH_PREVIEW_ITEMS.muatin[k.id].subtitle,
+                          specTag: ARCH_PREVIEW_ITEMS.muatin[k.id].specTag,
+                        })),
+                        idx
+                      )
+                    }
+                    onSelectTab={setArchTab}
                   />
-                </button>
+                )}
+                {(archProject === "both" || archProject === "mipa") && (
+                  <ArchImageStage
+                    projectKey="mipa"
+                    projectLabel="MIPA Connect · Pendidikan"
+                    item={ARCH_PREVIEW_ITEMS.mipa[archTab]}
+                    allProjectItems={ARCH_TAB_LABELS.map((t) => ({
+                      tab: t.id,
+                      item: ARCH_PREVIEW_ITEMS.mipa[t.id],
+                    }))}
+                    activeIdx={activeTabIdx}
+                    accentBadgeClass="border border-emerald-200 bg-emerald-50 text-emerald-900"
+                    accentTextClass="text-emerald-800"
+                    onOpenLightbox={(idx) =>
+                      openHomeLightbox(
+                        ARCH_TAB_LABELS.map((k) => ({
+                          image: ARCH_PREVIEW_ITEMS.mipa[k.id].image,
+                          title: ARCH_PREVIEW_ITEMS.mipa[k.id].title,
+                          subtitle: ARCH_PREVIEW_ITEMS.mipa[k.id].subtitle,
+                          specTag: ARCH_PREVIEW_ITEMS.mipa[k.id].specTag,
+                        })),
+                        idx
+                      )
+                    }
+                    onSelectTab={setArchTab}
+                  />
+                )}
               </div>
             </div>
           </FadeInSection>

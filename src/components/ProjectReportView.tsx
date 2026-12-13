@@ -33,6 +33,7 @@ import {
   Users,
 } from "lucide-react";
 import type { CaseStudyReport, FigureVisual } from "@/data/reportTypes";
+import { TEAM_MEMBERS } from "@/data/team";
 import { withBasePath } from "@/lib/paths";
 import { MipaConnectLogo, MuatinLogo } from "./Logos";
 import { FadeInSection } from "./MotionPrimitives";
@@ -112,6 +113,24 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
         subtitle: fl.systemFlow,
         specTag: `Rute ${fl.routeTrace}`,
       });
+    }
+    for (const res of report.bab3Research.primaryCollection) {
+      if (res.photoFull) {
+        pushItem({
+          image: res.photoFull,
+          title: `Bukti Wawancara (Foto Full) — ${res.respondent}`,
+          subtitle: res.photoFullCaption ?? `${res.background} · Pewawancara: ${res.interviewer}`,
+          specTag: "Foto Full · Dokumentasi Primer",
+        });
+      }
+      if (res.photoPortrait) {
+        pushItem({
+          image: res.photoPortrait,
+          title: `Profil / Preview Narasumber — ${res.respondent}`,
+          subtitle: res.photoPortraitCaption ?? res.background,
+          specTag: "Preview / Profil Narasumber",
+        });
+      }
     }
     return Array.from(map.values());
   }, [report]);
@@ -359,12 +378,41 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                   <span>Pembagian Peran Tim Kelompok 4</span>
                 </h4>
                 <ul className="mt-4 space-y-3">
-                  {report.bab1Overview.teamRoles.map((item) => (
-                    <li key={item.member} className="rounded-xl bg-white p-3 ring-1 ring-stone-200/80">
-                      <p className="text-xs font-bold text-slate-900">{item.member}</p>
-                      <p className="mt-0.5 text-xs text-slate-600">{item.responsibility}</p>
-                    </li>
-                  ))}
+                  {report.bab1Overview.teamRoles.map((item) => {
+                    const matchedMember = TEAM_MEMBERS.find(
+                      (m) =>
+                        (item.memberId && m.id === item.memberId) ||
+                        item.member.toLowerCase().includes(m.shortName.toLowerCase().split(" ")[0]) ||
+                        m.name.toLowerCase() === item.member.toLowerCase()
+                    );
+                    return (
+                      <li
+                        key={item.member}
+                        className="flex items-start gap-3 rounded-xl bg-white p-3 ring-1 ring-stone-200/80"
+                      >
+                        {matchedMember && (
+                          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-stone-200 bg-[#F5F3EE]">
+                            <img
+                              src={withBasePath(matchedMember.portrait)}
+                              alt={`Foto ${item.member}`}
+                              className="h-full w-full object-cover object-top"
+                            />
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-xs font-bold text-slate-900">{item.member}</p>
+                            {matchedMember && (
+                              <span className="rounded bg-stone-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600">
+                                {matchedMember.nim}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{item.responsibility}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -493,11 +541,57 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                     </ul>
                   </div>
 
-                  {/* Honest Narasumber Photo Placeholder Notice */}
-                  <div className="mt-4 flex items-center gap-2 rounded-xl border border-dashed border-stone-300 bg-white/80 px-3 py-2 text-[11px] text-slate-600">
-                    <Camera className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                    <span>{res.photoStatusNote}</span>
-                  </div>
+                  {/* Verified Interview Photos (Full Proof vs Preview/Profile) or Honest Placeholder */}
+                  {(res.photoFull || res.photoPortrait) ? (
+                    <div className="mt-4 space-y-2 border-t border-stone-200/80 pt-3">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {res.photoFull && (
+                          <button
+                            type="button"
+                            onClick={() => openLightboxBySrc(res.photoFull!)}
+                            className="group relative overflow-hidden rounded-xl border border-stone-200 bg-white text-left focus:outline-none focus:ring-2 focus:ring-orange-600"
+                          >
+                            <img
+                              src={withBasePath(res.photoFull)}
+                              alt={`Foto penuh wawancara ${res.respondent}`}
+                              className="h-32 w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                            />
+                            <span className="absolute left-2 top-2 rounded-md bg-slate-900/85 px-2 py-0.5 font-mono text-[9px] font-semibold text-white">
+                              Foto Full Bukti
+                            </span>
+                            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-white/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-slate-800 shadow-xs">
+                              <Expand className="h-2.5 w-2.5" /> Zoom
+                            </span>
+                          </button>
+                        )}
+                        {res.photoPortrait && (
+                          <button
+                            type="button"
+                            onClick={() => openLightboxBySrc(res.photoPortrait!)}
+                            className="group relative overflow-hidden rounded-xl border border-stone-200 bg-white text-left focus:outline-none focus:ring-2 focus:ring-orange-600"
+                          >
+                            <img
+                              src={withBasePath(res.photoPortrait)}
+                              alt={`Profil narasumber ${res.respondent}`}
+                              className="h-32 w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                            />
+                            <span className="absolute left-2 top-2 rounded-md bg-teal-900/85 px-2 py-0.5 font-mono text-[9px] font-semibold text-white">
+                              Preview / Profil
+                            </span>
+                            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-white/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-slate-800 shadow-xs">
+                              <Expand className="h-2.5 w-2.5" /> Zoom
+                            </span>
+                          </button>
+                        )}
+                      </div>
+                      <p className="text-[11px] leading-relaxed text-slate-600">{res.photoStatusNote}</p>
+                    </div>
+                  ) : (
+                    <div className="mt-4 flex items-center gap-2 rounded-xl border border-dashed border-stone-300 bg-white/80 px-3 py-2 text-[11px] text-slate-600">
+                      <Camera className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span>{res.photoStatusNote}</span>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -560,16 +654,26 @@ export function ProjectReportView({ report }: { report: CaseStudyReport }) {
                           {per.roleTag}
                         </span>
                         <div className="mt-3 flex items-center gap-3">
-                          <div
-                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold ${accentBadge}`}
-                          >
-                            {per.name
-                              .split(" ")
-                              .filter((w) => /^[A-Z]/.test(w))
-                              .slice(0, 2)
-                              .map((w) => w[0])
-                              .join("")}
-                          </div>
+                          {per.avatar ? (
+                            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-stone-200 bg-white">
+                              <img
+                                src={withBasePath(per.avatar)}
+                                alt={`Avatar ${per.name}`}
+                                className="h-full w-full object-cover object-top"
+                              />
+                            </div>
+                          ) : (
+                            <div
+                              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold ${accentBadge}`}
+                            >
+                              {per.name
+                                .split(" ")
+                                .filter((w) => /^[A-Z]/.test(w))
+                                .slice(0, 2)
+                                .map((w) => w[0])
+                                .join("")}
+                            </div>
+                          )}
                           <div>
                             <h4 className="text-sm font-bold leading-snug text-slate-900">{per.name}</h4>
                             <p className="text-[11px] text-slate-500">{per.profile}</p>

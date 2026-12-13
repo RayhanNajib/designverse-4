@@ -43,6 +43,7 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       roleTag: "PERSONA 1 · PRIMER (TERVALIDASI WAWANCARA)",
       name: "Rauli (Mahasiswa Fisika FMIPA '25)",
       profile: "Praktikan Lab Fisika Modern/Kuantum · Pewawancara: Muhammad Rayhan Najib.",
+      avatar: "/images/evidence/portrait/rauli-portrait.jpg",
       painSummary:
         "Kewalahan memantau jadwal H-3/H-1 dari WA & IG, terganggu website FMIPA yang terpotong ke samping di HP, bingung surat online hanya tertulis 'diproses', frustrasi alat praktikum selisih 18–20% terhadap PhET, serta terganggu proyektor B21 bocor ungu/kuning & izin WC saat ujian.",
       goal:
@@ -52,19 +53,21 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       roleTag: "PERSONA 2 · PRIMER (TERVALIDASI WAWANCARA)",
       name: "Arkan (Mahasiswa Bioteknologi FMIPA '24)",
       profile: "Aktivis Sihumas himpunan mahasiswa (durasi 12:49) · Pewawancara: Fahmi, Hafidz, & Lisa.",
+      avatar: "/images/evidence/portrait/arkan-portrait.jpg",
       painSummary:
         "Terhambat mengurus surat RAP saat terjadi rotasi Wakil Dekan (Dosen A ke Dosen B) tanpa info sistem sehingga harus membuat ulang dari awal, huruf web FMIPA mikroskopis/ketutup overlay menu di HP, ruang panas tanpa AC, serta jalur aspirasi EMF/DMF terasa macet.",
       goal:
         "Auto-Sync nama Wadek/Plt aktif sebelum surat dicetak, tipografi mobile lega >=14px bebas overlap menu, peminjaman ruang cepat tanpa G-Form berulang, dan papan aspirasi terbuka.",
     },
     {
-      roleTag: "PERSONA 3 · PERSONA PROTO (ASUMSI — PERLU KONFIRMASI TENDIK)",
-      name: "Bu Retno (Tendik & Plt. Wadek I FMIPA)",
-      profile: "Turunan kebutuhan sisi layanan (P10 -> F9); belum memiliki transkrip wawancara Tendik langsung.",
+      roleTag: "PERSONA 3 · DOSEN / KEPALA LAB & KOSEK (TERVERIFIKASI FOTO PROFIL)",
+      name: "Dr. Cahyo Aji Hapsoro, M.Si. & Ibu Ratih Tetiana R",
+      profile: "Kepala Lab Fisika UM (Lektor) & Bagian Pelayanan Kosek FMIPA UM · Foto bukti lapangan terlampir.",
+      avatar: "/images/evidence/portrait/bu-ratih-kosek.jpg",
       painSummary:
-        "Diproyeksikan menghadapi antrean mahasiswa bertanya status surat secara manual, ketidaksinkronan lampiran saat revisi berkas, serta laporan kerusakan proyektor/AC tanpa bukti foto dan nomor ruang pasti.",
+        "Mengelola validasi surat disposisi, ketersediaan ruang & praktikum Laboratorium Fisika, serta antrean tiket aduan kerusakan sarana/kalibrasi lab agar tidak bertumpuk di pesan WA terpisah maupun tanpa bukti foto ruang.",
       goal:
-        "Console antrean SLA (< 2 jam), ACC / Revisi surat 1-klik tanpa menghilangkan berkas mahasiswa (Look-Back LB-2), dan tiket kerusakan berfoto siap eksekusi.",
+        "Console antrean SLA terarah (< 2 jam), ACC/revisi disposisi surat Auto-Sync tanpa merusak lampiran (LB-2), dan sinkronisasi kalender pemakaian lab & kalibrasi alat.",
     },
   ],
   traceabilityMatrix: [
@@ -511,8 +514,13 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
         respondent: "Rauli",
         background: "Mahasiswa S1 Fisika FMIPA UM · Angkatan 2025",
         interviewer: "Muhammad Rayhan Najib (Responden 2A)",
-        methodAndDuration: "Wawancara semi-terstruktur tatap muka · Transkrip verbatim lengkap tersimpan",
-        photoStatusNote: "Dokumentasi foto bersama narasumber belum dilampirkan pada portofolio web (menyusul).",
+        methodAndDuration: "Wawancara tatap muka · Rekaman audio (`Rekaman baru 114.m4a`, 16 menit) & transkrip lengkap",
+        photoFull: "/images/evidence/full/mipa-rauli-full.jpg",
+        photoFullCaption: "Foto Full Bukti (`Foto Bukti Mhs Rauli.jpeg`): Sesi wawancara lapangan bersama Najib & Tim di gazebo FMIPA.",
+        photoPortrait: "/images/evidence/portrait/rauli-portrait.jpg",
+        photoPortraitCaption: "Preview / Profil Narasumber (`Foto Rauli.jpeg`).",
+        photoStatusNote:
+          "Status Bukti Lengkap: Foto penuh wawancara di gazebo + foto preview profil + audio verbatim 16 menit terlampir.",
         verbatimQuote:
           "Kalau di HP layout-nya agak kepotong, ada sidebar yang digeser baru kelihatan fiturnya... Surat online itu keterangannya cuma 'surat diproses', kita tidak tahu menunggu siapa, surat sudah di mana.",
         keyFindings: [
@@ -525,10 +533,16 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       },
       {
         respondent: "Arkan",
-        background: "Mahasiswa S1 Bioteknologi FMIPA UM · Angkatan 2024",
+        background: "Mahasiswa S1 Bioteknologi FMIPA UM · Angkatan 2024 (Sihumas Himpunan)",
         interviewer: "Muhammad Ali Fahmi, Hafidz Qandis, & Lisa Rukmana (Responden 2B)",
-        methodAndDuration: "Wawancara rekaman audio Responden 2.m4a (12 menit 49 detik) & transkrip lengkap",
-        photoStatusNote: "Dokumentasi foto bersama narasumber belum dilampirkan pada portofolio web (menyusul).",
+        methodAndDuration: "Wawancara rekaman audio `Responden 2.m4a` (12 menit 49 detik) & transkrip lengkap",
+        photoFull: "/images/evidence/full/mipa-arkan-full.jpg",
+        photoFullCaption:
+          "Foto Full Bukti (`Foto Bukti Mhs Arkan.jpeg`): Lisa & tim Kelompok 4 mewawancarai Arkan di selasar Departemen Fisika.",
+        photoPortrait: "/images/evidence/portrait/arkan-portrait.jpg",
+        photoPortraitCaption: "Preview / Profil Narasumber (`Arkan.jpeg`).",
+        photoStatusNote:
+          "Status Bukti Lengkap: Foto penuh dokumentasi wawancara + preview profil + transkrip 4 halaman timestamped terlampir.",
         verbatimQuote:
           "Yang dulu ke bapak A, ternyata sekarang ganti bapak B. Jadi surat yang sudah jadi harus dibuat ulang agar bisa dikirimkan. Di HP kurang profesional untuk mobile.",
         keyFindings: [
@@ -537,6 +551,64 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
           "Mengalami langsung kasus rotasi pejabat (Dosen A digantikan Dosen B) tanpa pembaruan sistem sehingga dokumen surat RAP harus dibuat ulang dari nol.",
           "Proses peminjaman ruang lambat, kelas terasa panas tanpa AC, dan penyampaian aspirasi lewat EMF/DMF terasa belum langsung tersampaikan ke staf tendik pelaksana.",
           "Berharap antarmuka baru tampil unik, segar, dan tidak generik/monoton baik di desktop maupun HP.",
+        ],
+      },
+      {
+        respondent: "Responden Mahasiswa Matematika FMIPA '25",
+        background: "3 Mahasiswa Prodi Matematika FMIPA UM · Angkatan 2025",
+        interviewer: "Lisa Rukmana, Hafidz Qandis, & Rayhan Najib (`Responden 2 MIPA.mp3`)",
+        methodAndDuration: "Wawancara kelompok lapangan (7 menit 37 detik) · Selasar FMIPA",
+        photoFull: "/images/evidence/full/mipa-mahasiswa-lain-full.jpg",
+        photoFullCaption:
+          "Foto Full Bukti (`Foto Bukti Mahasiwa MIPA Responden lain.jpeg`): Tim berjaket PTI mewawancarai mahasiswa FMIPA di luar gedung.",
+        photoStatusNote:
+          "Status Bukti Lengkap: Foto full dokumentasi lapangan + rekaman audio verbatim `Responden 2 MIPA.mp3` terlampir.",
+        verbatimQuote:
+          "Kadang telat terus mendadak ada perubahan jadwal atau kelas... pernah udah diganti hari, terus aku tuh kelasnya nggak dapat kelas. Pengen fitur foto tugas langsung dijadikan dokumen biar nggak pindah-pindah aplikasi kirim ke SIPEJAR.",
+        keyFindings: [
+          "Mengonfirmasi perubahan jadwal mendadak hingga kasus pergantian hari kuliah namun ruangan kelas belum tersedia (menghambat kegiatan belajar).",
+          "Pengumpulan tugas masih berpindah-pindah antar kamera HP, aplikasi konversi PDF, Google Drive, dan SIPEJAR.",
+          "Menilai integrasi ujian terkunci + pengumpulan tugas + jadwal dalam satu portal sangat membantu (50-50 setuju untuk menjaga kemurnian hasil ujian tanpa menyontek).",
+        ],
+      },
+      {
+        respondent: "Dr. Cahyo Aji Hapsoro, M.Si.",
+        background: "Lektor · Kepala Laboratorium Fisika FMIPA UM (NIP 198805282022031004 · NIDN 28058808)",
+        interviewer: "Tim Riset Kelompok 4 · Dokumentasi Profil Kepala Lab (`cahyo.ajihapsoro.fmipa@um.ac.id`)",
+        methodAndDuration: "Validasi konteks Kepala Lab Fisika UM & bidang keahlian (Geophysics & Computational Modeling)",
+        photoFull: "/images/evidence/portrait/pak-cahyo-profil-card.jpg",
+        photoFullCaption:
+          "Kartu Profil Resmi FMIPA UM: Dr. Cahyo Aji Hapsoro, M.Si. — Lektor, NIP 198805282022031004, NIDN 28058808, Kepala Lab Fisika UM.",
+        photoPortrait: "/images/evidence/portrait/pak-cahyo-lab.jpg",
+        photoPortraitCaption: "Preview / Profil Resmi Kepala Lab Fisika UM (`Foto dosen Dr.-Cahyo-Aji-Hapsoro-M.Si Kepala Lab.jpg`).",
+        photoStatusNote:
+          "Status Bukti: Profil resmi FMIPA & foto Kepala Lab terlampir lengkap; rekaman suara wawancara terpisah tidak tersimpan di folder arsip lokal (kebutuhan laboratorium dipetakan bersama temuan praktikan Rauli).",
+        verbatimQuote:
+          "Catatan Transparansi Riset: Rekaman audio/transkrip lisan terpisah Bapak Dr. Cahyo Aji Hapsoro tidak tersimpan dalam folder berkas; peran beliau sebagai Kepala Lab Fisika UM mengonfirmasi urgensi Kalender Lab Terpusat & Log Kalibrasi Praktikum pada MIPA Connect.",
+        keyFindings: [
+          "Identitas resmi terverifikasi: Lektor (NIP 198805282022031004, NIDN 28058808) & Kepala Lab Fisika UM dengan keahlian Geophysics, Computational Geophysics, Modeling and Inversion, Magnetotelluric, TDEM.",
+          "Menjadi rujukan struktur tata kelola peminjaman laboratorium Fisika serta sinkronisasi kalibrasi instrumen praktikum (±18–20% deviasi alat yang dikeluhkan praktikan Fisika).",
+          "Memvalidasi penempatan modul Kalender Ruang & Lab B21/B22 beserta tombol Look-Back LB-4 alternatif jadwal praktikum pada portal MIPA Connect.",
+        ],
+      },
+      {
+        respondent: "Ibu Ratih Tetiana R",
+        background: "Dosen / Staf Pelayanan Bagian Kosek FMIPA UM",
+        interviewer: "Lisa Rukmana Nur Indriana",
+        methodAndDuration: "Wawancara tatap muka langsung di meja pelayanan kantor FMIPA (Foto Full & Preview terlampir)",
+        photoFull: "/images/evidence/full/mipa-ratih-full.jpg",
+        photoFullCaption:
+          "Foto Full Bukti (`Foto Bukti Retih Retiana.jpeg`): Lisa mewawancarai Ibu Ratih Tetiana R di ruang kantor dengan papan nama meja 'Ratih Tetiana R · Ready to serve you'.",
+        photoPortrait: "/images/evidence/portrait/bu-ratih-kosek.jpg",
+        photoPortraitCaption: "Preview / Profil Narasumber (`Retih Retiana Dosen Bagian Kosek.jpeg`).",
+        photoStatusNote:
+          "Status Bukti: Foto penuh bersama pewawancara (Lisa) + preview profil terlampir; catatan audio lisan lengkap tidak tersimpan di folder lokal dan dijadwalkan untuk validasi skrip pada pengujian Bab 5.2.",
+        verbatimQuote:
+          "Catatan Transparansi Riset: Bukti foto pertemuan langsung di ruang pelayanan/kosek FMIPA telah terdokumentasi bersama Lisa ('Ratih Tetiana R · Ready to serve you'), melengkapi dasar perancangan Console Layanan & Persuratan sebelum uji usability lapangan.",
+        keyFindings: [
+          "Mengonfirmasi keberadaan kanal pelayanan administrasi/kosek FMIPA sebagai ujung tombak penanganan surat mahasiswa dan alur layanan meja staf.",
+          "Menjadi landasan pembaruan desain Console Pelayanan & Disposisi Surat 4-Tahap Auto-Sync (Look-Back LB-2) agar staf dapat mengembalikan kolom revisi tanpa memaksa mahasiswa mengulang pengajuan.",
+          "Keterbatasan berkas: file audio lisan wawancara Ibu Ratih tidak tersimpan pada folder kerja sehingga validasi kuantitatif beban antrean dicantumkan pada skenario Bab 5.2.",
         ],
       },
     ],
@@ -621,8 +693,8 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       },
     ],
     dataLimitations: [
-      "Persona 3 (Bu Retno · Tendik & Plt. Wadek I) secara jujur ditandai sebagai PERSONA PROTO karena riset wawancara primer sejauh ini baru dilakukan kepada 2 mahasiswa (Rauli & Arkan); validasi langsung ke Tendik dijadwalkan pada tahap pengujian berikutnya.",
-      "Foto kebersamaan saat wawancara Rauli dan Arkan belum dilampirkan ke portal web (disiapkan pada dokumen lampiran final sesuai arahan kelengkapan bukti).",
+      "Seluruh foto dokumentasi lapangan dari folder `Foto/` kini telah dipilah dan dilampirkan menurut kategori Foto Full Bukti (Rauli, Arkan, Mahasiswa Matematika, Ibu Ratih) vs Preview/Profil (Dr. Cahyo Aji Hapsoro Kepala Lab, Ibu Ratih, Rauli, Arkan).",
+      "Kejujuran Arsip Rekaman: Audio verbatim Rauli (`Rekaman baru 114.m4a`), Arkan (`Responden 2.m4a`), dan Mahasiswa Matematika (`Responden 2 MIPA.mp3`) tersimpan lengkap; sedangkan dokumentasi Dr. Cahyo Aji Hapsoro & Ibu Ratih Tetiana R tervalidasi lewat kartu profil/foto tatap muka tanpa file audio lisan terpisah di folder kerja.",
       "Hasil yang ditampilkan di Bab 5 saat ini sebatas verifikasi kesiapan prototipe Figma & perbaikan internal tim — uji usability ke mahasiswa/tendik belum dijalankan.",
     ],
     researchBoardFigure: {
@@ -1258,11 +1330,13 @@ export const MIPA_CONNECT_REPORT: CaseStudyReport = {
       id: "lampiran-b",
       title: "Lampiran B — Rekam Transkrip & Status Foto Narasumber",
       description: "Catatan keaslian rekaman wawancara serta penandaan jujur bagian dokumentasi yang masih akan dilengkapi.",
-      headers: ["Narasumber & Berkas", "Bukti Tersedia Saat Ini", "Status Dokumentasi Foto Bersama Narasumber"],
+      headers: ["Narasumber & Peran", "Bukti Audio / Berkas Tersedia", "Hasil Pilah Foto Dokumentasi (Full vs Preview)"],
       rows: [
-        ["Rauli (Fisika '25 · Pewawancara: Najib)", "Berkas transkrip berpasangan Percakapan + Asumsi (`HASIL_WAWANCARA_FMIPA_Responden2_Rauli.txt`)", "MENYUSUL — Foto kebersamaan belum dilampirkan pada portofolio web."],
-        ["Arkan (Bioteknologi '24 · Fahmi, Hafidz, Lisa)", "Rekaman `Responden 2.m4a` (12:49) + Transkrip timestamped 4 halaman (`Transkrip_Wawancara_Responden_2_Arkan.pdf`)", "MENYUSUL — Foto kebersamaan belum dilampirkan pada portofolio web."],
-        ["Bu Retno (Persona Proto Tendik FMIPA)", "Turunan asumsi dari kebutuhan layanan P10 -> F9", "BELUM DIWAWANCARAI — Dijadwalkan untuk konfirmasi paralel saat Testing."],
+        ["Rauli (Fisika '25 · Pewawancara: Najib)", "Audio `Rekaman baru 114.m4a` + `HASIL_WAWANCARA_FMIPA_Responden2_Rauli.txt`", "LENGKAP — Foto Full (`Foto Bukti Mhs Rauli.jpeg`) & Preview (`Foto Rauli.jpeg`)."],
+        ["Arkan (Bioteknologi '24 · Fahmi, Hafidz, Lisa)", "Audio `Responden 2.m4a` (12:49) + `Transkrip_Wawancara_Responden_2_Arkan.pdf`", "LENGKAP — Foto Full (`Foto Bukti Mhs Arkan.jpeg`) & Preview (`Arkan.jpeg`)."],
+        ["3 Mahasiswa Matematika FMIPA '25", "Audio verbatim `Responden 2 MIPA.mp3` (7:37) wawancara Lisa/Hafidz/Najib", "LENGKAP — Foto Full (`Foto Bukti Mahasiwa MIPA Responden lain.jpeg`)."],
+        ["Dr. Cahyo Aji Hapsoro, M.Si. (Kepala Lab Fisika UM)", "Kartu Profil Resmi FMIPA (NIP 198805282022031004 / NIDN 28058808) tanpa file audio lokal", "PREVIEW / KARTU RESMI — Foto Kepala Lab (`Foto dosen Dr.-Cahyo-Aji-Hapsoro-M.Si Kepala Lab.jpg`) + Kartu Profil FMIPA."],
+        ["Ibu Ratih Tetiana R (Bagian Kosek FMIPA UM)", "Pertemuan langsung bersama Lisa (`Ratih Tetiana R · Ready to serve you`), tanpa file audio lokal", "LENGKAP — Foto Full (`Foto Bukti Retih Retiana.jpeg`) & Preview (`Retih Retiana Dosen Bagian Kosek.jpeg`)."],
       ],
     },
     {

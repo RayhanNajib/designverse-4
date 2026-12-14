@@ -79,18 +79,3 @@ export const TEAM_MEMBERS: TeamMember[] = [
     accentBg: "#FEF3C7",
   },
 ];
-
-export const PORTFOLIO_INSPIRATIONS = [
-  {
-    name: "Standar Laporan Bu Shofi",
-    pattern: "Sistematika Bab 1–5 + Penutup, Design System Primer/Sekunder, & User Flow Look-Back",
-  },
-  {
-    name: "Benchmark ICE9 UM",
-    pattern: "Kejujuran batas data & rencana uji, keterlacakan riset-fitur, token eksplisit, & lampiran siap pakai",
-  },
-  {
-    name: "Enterprise UX Skills",
-    pattern: "figma-design-skill & ui-ux-pro-max: kontrak Flow Button -> End Goal & audit kontras WCAG",
-  },
-];

@@ -18,10 +18,9 @@ import {
   Mail,
   Monitor,
   Palette,
-  Sparkles,
   Truck,
 } from "lucide-react";
-import { COURSE_META, PORTFOLIO_INSPIRATIONS, TEAM_MEMBERS } from "@/data/team";
+import { COURSE_META, TEAM_MEMBERS } from "@/data/team";
 import { MUATIN_REPORT } from "@/data/muatin";
 import { MIPA_CONNECT_REPORT } from "@/data/mipaConnect";
 import { withBasePath } from "@/lib/paths";
@@ -395,25 +394,6 @@ export function HomeShowcase() {
                 <span>Preview Sitemap, Flow &amp; Token</span>
               </a>
             </motion.div>
-
-            {/* Attribution / Alignment Strip */}
-            <div className="mt-9 border-t border-stone-200/80 pt-5">
-              <p className="font-mono text-[11px] font-semibold tracking-wide text-slate-500">
-                Pola Portofolio Next.js · Selaras Standar Akademik &amp; Industri
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {PORTFOLIO_INSPIRATIONS.map((ref) => (
-                  <span
-                    key={ref.name}
-                    title={ref.pattern}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white/90 px-2.5 py-1 text-xs text-slate-600"
-                  >
-                    <Sparkles className="h-3 w-3 text-orange-600" />
-                    <span className="font-medium text-slate-800">{ref.name}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* RIGHT HERO: INTERACTIVE PORTRAIT SPOTLIGHT CARD */}
